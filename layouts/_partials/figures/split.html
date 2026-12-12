@@ -1,0 +1,6 @@
+<figcaption>只许切一刀，你会切在哪里？</figcaption>
+<p>圆点和方块代表两类样本，按特征值从小到大排列。点选两点之间的柱子，把样本分成两组。柱子越高，信息增益越大。</p>
+<svg viewBox="0 0 400 224" role="img" aria-label="十二个有序样本、十一种分割的信息增益和两个子节点的类别计数"></svg>
+<div class="actions" hidden><label>左侧样本数 <input type="range" min="1" max="11" value="6"></label>
+<button data-best>看最佳切法</button><button data-change>换一组样本</button></div>
+<output aria-live="polite">把左右两组的熵按样本数加权，再用原来的熵减去它，就能比较每一刀的信息增益。</output>

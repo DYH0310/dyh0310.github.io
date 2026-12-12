@@ -1,12 +1,16 @@
 <article class="entry">
-  {{ with .Params.cover }}
-    {{ $image := (resources.Get (printf "images/%s.png" .)).Resize "540x webp q86" }}
+  {{ if .Params.cover }}
+    {{ $image := (resources.Get (printf "images/%s.png" .Params.cover)).Resize "540x webp q86" }}
     <img alt="" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
+  {{ else if .HasShortcode "diagram" }}
+    {{ $content := .Content }}
+    {{ partial "lab-preview" (index (.Store.Get "labs") 0) }}
   {{ end }}
   <div class="summary">
     {{ partial "meta" . }}
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}{{ with .Params.mlTopic }} · {{ . }}{{ end }}</a></h3>
     <p>{{ .Description }}</p>
+    {{ partial "lab-links" . }}
   </div>
   {{ partial "icon" "diagonal" }}
 </article>

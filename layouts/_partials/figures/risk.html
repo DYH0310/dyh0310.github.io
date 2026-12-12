@@ -1,0 +1,6 @@
+<figcaption>有七成把握，为什么还要选另一类？</figcaption>
+<p>模型给出正类概率 p。漏判一个正例损失 1，误报一个正例损失 c。先把 p 留在 70%，再把误报代价从 1 调到文中的 5。</p>
+<svg viewBox="0 0 400 224" role="img" aria-label="两种决策的期望损失曲线与切换决策的概率阈值"></svg>
+<div class="actions" hidden><label>正类概率 <input type="range" min="0" max="100" value="70"></label>
+<label>误报代价 <input type="range" min="1" max="9" value="1"></label></div>
+<output aria-live="polite">判正的期望损失为 c(1 − p)，判负为 p。两者在 p = c / (1 + c) 处相等。</output>

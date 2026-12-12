@@ -13,6 +13,7 @@
         </nav>
       </details>
     {{ end }}
+    {{ partial "lab-links" . }}
     {{ with .Params.cover }}
       {{ $cover := (resources.Get (printf "images/%s.png" .)).Resize "1440x webp q87" }}
       <img class="cover" alt="" src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}">
@@ -25,7 +26,11 @@
     {{ with .Params.source }}
       <footer class="origin">{{ with $.Params.byline }}{{ . }} · {{ end }}首发于 <a href="{{ . }}" rel="noreferrer">dyh的小站 ↗</a></footer>
     {{ end }}
-    {{ if .Params.diagrams }}
+    {{ if .HasShortcode "diagram" }}
+      {{ if in (.Store.Get "labs") "duel" }}
+        {{ $duel := resources.Get "duel.js" | fingerprint }}
+        <script defer src="{{ $duel.RelPermalink }}"></script>
+      {{ end }}
       {{ $figures := resources.Get "diagrams.js" | fingerprint }}
       <script defer src="{{ $figures.RelPermalink }}"></script>
     {{ end }}

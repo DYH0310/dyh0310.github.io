@@ -69,12 +69,12 @@ svg { flex-shrink:0 }
 .section-title span { color:var(--muted); font-size:14px }
 .entry { gap:30px; position:relative; padding:26px 0 }
 .entry+.entry,.job+.job { border-top:1px solid var(--line) }
-.entry img { width:19.6%; aspect-ratio:1.78; object-fit:cover; border-radius:3px }
-.entry>svg { color:var(--muted); margin:0 5px 0 auto; width:22px; height:22px; stroke-width:1.35; transition:transform .2s }
+.entry :is(img,.sketch) { width:19.6%; aspect-ratio:1.78; object-fit:cover; border-radius:3px }
+.entry>svg:not(.sketch) { color:var(--muted); margin:0 5px 0 auto; width:22px; height:22px; stroke-width:1.35; transition:transform .2s }
 .entry h3 { margin:8px 0 7px }
-.entry a::after { content:""; position:absolute; inset:0 }
-.entry:hover h3,.entry:hover>svg { color:var(--red) }
-.entry:hover>svg { transform:translate(3px,-3px) }
+.entry h3 a::after { content:""; position:absolute; inset:0 }
+.entry:hover h3,.entry:hover>svg:not(.sketch) { color:var(--red) }
+.entry:hover>svg:not(.sketch) { transform:translate(3px,-3px) }
 .summary p { font-size:15px; color:var(--text); line-height:1.8; letter-spacing:.02em }
 .meta { color:var(--muted); display:flex; align-items:center; gap:13px; font:13px/1.6 var(--sans); letter-spacing:.035em }
 .meta time { font:15px/1.4 var(--roman); font-variant-numeric:tabular-nums }
@@ -116,7 +116,7 @@ section+section { margin-top:44px }
   .painting { width:60%; right:-4.8% }
   .bio p { font-size:16px }
   .entry { gap:22px }
-  .entry img { width:24%; aspect-ratio:1.55 }
+  .entry :is(img,.sketch) { width:24%; aspect-ratio:1.55 }
   .summary p { font-size:14px }
   .entry h3 { font-size:22px }
 }
@@ -137,8 +137,8 @@ section+section { margin-top:44px }
   h2 { font-size:23px }
   .section-title { padding-bottom:13px }
   .entry { gap:17px; padding:20px 0 }
-  .entry>svg { display:none }
-  .entry img { width:28%; aspect-ratio:1.25 }
+  .entry>svg:not(.sketch) { display:none }
+  .entry :is(img,.sketch) { width:28%; aspect-ratio:1.25 }
   .entry h3 { font-size:20px; margin:5px 0 }
   .meta,.meta span { gap:9px }
   .meta { font-size:12px }
@@ -166,8 +166,9 @@ section+section { margin-top:44px }
   .contact { gap:14px; font-size:15px }
   .contact .more { padding-left:14px }
   .entry { position:relative; display:block; min-height:124px }
-  .entry img { position:absolute; width:27%; height:74px; right:0; top:20px }
-  .entry:has(img) .summary { padding-right:31% }
+  .entry :is(img,.sketch) { position:absolute; width:27%; height:74px; right:0; top:20px }
+  .entry:has(img,.sketch) .summary :is(h3,.meta) { padding-right:31% }
+  .entry:has(img,.sketch) h3 { min-height:52px }
   .entry h3 { font-size:clamp(16px,5vw,19px); margin:7px 0 6px }
   .summary p { font-size:13px; line-height:1.7 }
   .entry .meta span:last-child:not(:first-of-type) { display:none }
@@ -198,10 +199,9 @@ section+section { margin-top:44px }
 .equation math { min-width:max-content; margin:0 auto }
 .prose math { letter-spacing:normal; font-family:"STIX Two Math","Cambria Math",math }
 .prose p math { display:inline-block; max-width:100%; overflow-x:auto; vertical-align:middle; padding:.12em 0 }
-.diagram { --teal:#246e69; margin:2.2rem 0; border-block:1px solid var(--line); padding:1.4rem 0; color:var(--text); font:15px/1.75 var(--sans); letter-spacing:.015em }
-[data-theme=dark] .diagram { --teal:#84cabe }
+.diagram { margin:2.2rem 0; border-block:1px solid var(--line); padding:1.4rem 0; color:var(--text); font:15px/1.75 var(--sans); letter-spacing:.015em }
 .diagram figcaption { color:var(--ink); font:700 1.32rem/1.45 var(--serif) }
-.diagram figcaption::before { content:"图解"; font:500 13px var(--sans); letter-spacing:.12em; color:var(--red); margin-right:1em }
+.diagram figcaption::before { content:"动手试试"; font:500 13px var(--sans); letter-spacing:.12em; color:var(--red); margin-right:1em }
 .diagram p { margin:.65em 0 1em }
 .diagram svg { display:block; width:min(100%,520px); margin:1.4em auto; overflow:visible }
 .diagram text { fill:var(--ink); text-anchor:middle; font:600 18px var(--roman) }
@@ -245,10 +245,70 @@ section+section { margin-top:44px }
 .diagram .state.active rect { fill:var(--teal); stroke:var(--teal) }
 .diagram[data-figure="inverse"] .bar { grid-template-columns:3.3em 1fr 4.6em; gap:.5em; font-variant-numeric:tabular-nums }
 .diagram[data-figure="inverse"] .bar span { text-align:right }
-.diagram[data-figure="inverse"] .bar b { width:95% }
-.diagram[data-figure="inverse"] .bar i { width:47.5% }
+.diagram[data-figure="inverse"] .bar b { width:50% }
+.diagram[data-figure="inverse"] .bar i { width:35% }
 .diagram button[aria-pressed="true"] { color:var(--red); border-color:var(--red) }
 .diagram svg:empty { display:none }
+.sketch { color:var(--teal); background:color-mix(in srgb,var(--teal) 5%,transparent); flex-shrink:0; height:auto }
+.sketch .dots { stroke-width:7 }
+.sketch .hot { stroke:var(--red) }
+.entry .summary { min-width:0 }
+/* Embedded experiments */
+:root { --teal:#246e69 }
+[data-theme=dark] { --teal:#84cabe }
+.lab-links { display:flex; flex-wrap:wrap; gap:0 1.35em; margin:.65em 0 -.25em; font:14px/1.5 var(--sans); position:relative; width:fit-content }
+.lab-links a { display:inline-flex; align-items:center; gap:.36em; padding:.45em 0; color:var(--teal) }
+.lab-links a:hover { color:var(--red); text-decoration:underline; text-underline-offset:4px }
+.diagram { scroll-margin-top:1rem; font-variant-numeric:tabular-nums }
+.diagram:target { border-top-color:var(--teal) }
+.diagram input[type=range] { cursor:pointer; height:30px; margin:0; max-width:100% }
+.diagram input:disabled { opacity:.4; cursor:default }
+.diagram .actions { row-gap:.85em }
+.diagram :is(select,input):focus-visible { outline:2px solid var(--teal); outline-offset:3px }
+.diagram:not([data-figure=duel]) output { border-left:2px solid var(--teal); padding:.65em 1em; background:color-mix(in srgb,var(--teal) 5%,transparent); color:var(--text) }
+.diagram[data-figure=fit] svg { touch-action:pan-x; cursor:ns-resize }
+.diagram[data-figure=split] svg { cursor:pointer }
+.diagram[data-figure=duel] { margin-inline:0; container-type:inline-size }
+.duel-board { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; margin-top:1em }
+.duel-board p { margin:0 0 1.2em; line-height:1.95 }
+.duel-board .actions:not([hidden]) { justify-content:flex-start }
+.duel-board .run:enabled { background:var(--teal); border-color:var(--teal); color:var(--paper) }
+.duel-board .run:hover:enabled { background:var(--red); color:var(--paper) }
+.duel-match { text-align:center; padding-left:6%; border-left:1px solid var(--line) }
+.duel-match>div:not(.score) { display:flex; align-items:center; justify-content:center; gap:1.1em }
+.duel-match>div+div { margin-top:.75em }
+.duel-match>div>span { width:2.2em; color:var(--teal) }
+.duel-match>div+div>span { color:var(--red) }
+.duel-match [data-opponent],.duel-match [data-player] { display:flex; gap:clamp(10px,2cqw,22px) }
+.duel-match [data-opponent] span,.duel-match button {
+  display:grid; place-items:center; width:clamp(44px,7cqw,56px); aspect-ratio:1; border-radius:50%;
+  border:1px solid currentColor; background:color-mix(in srgb,currentColor 6%,transparent);
+  font:italic bold 24px/1 var(--roman); color:var(--teal); padding:0 3px 0 0;
+  box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 4px color-mix(in srgb,currentColor 22%,transparent)
+}
+.duel-match button { color:var(--red); transition:transform .18s }
+.duel-match button:hover { transform:translateY(-3px) }
+.duel-match .score { display:flex; height:5px; margin:1.2em auto 0; width:min(100%,330px); border-radius:4px; overflow:hidden; background:var(--line) }
+.score.played i { background:var(--red); width:var(--wins); transition:width .3s ease }
+.score.played b { background:var(--teal); flex:1 }
+.duel-match output { min-height:3.5em; margin:.65em auto 0; font-size:14px; text-wrap:pretty }
+.play { position:relative; margin:0 }
+.play .diagram { margin:0; padding:1.7em 0 1.25em }
+.play .diagram figcaption { font-size:clamp(21px,2vw,26px) }
+.play .more { position:absolute; right:0; top:1.95em }
+@container (max-width:640px) {
+  .duel-board { grid-template-columns:1fr; gap:1.5em }
+  .duel-board>div:first-child { display:contents }
+  .duel-board p { margin:0 }
+  .duel-board .actions:not([hidden]) { order:3; justify-content:center }
+  .duel-match { padding:0; border:0 }
+}
+@media(max-width:760px) {
+  .play .more { position:static; margin:1em 0 0 auto }
+  .diagram figcaption::before { display:block; margin-bottom:.55em }
+  .lab-links { font-size:13px; gap:0 1em }
+}
+
 @media (scripting:none) {
   .diagram[data-figure="xor"] svg, .diagram[data-figure="projection"] svg { display:none }
 }

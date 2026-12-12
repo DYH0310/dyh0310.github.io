@@ -1,0 +1,17 @@
+<figcaption>你是后手，能赢过玉子吗？</figcaption>
+<div class="duel-board">
+  <div>
+    <p>玉子选好了三个字母。点下排的硬币选出你的序列，再抛同一枚公平硬币。H 代表正面，T 代表反面，谁的序列先连续出现谁就赢。</p>
+    <div class="actions" hidden>
+      <button class="run" data-run>模拟 1,000 局</button>
+      <button data-next>让玉子重选</button>
+    </div>
+  </div>
+  <div class="duel-match" hidden>
+    <div><span>玉子</span><div data-opponent></div></div>
+    <div><span>你</span><div data-player>{{ range seq 3 }}<button></button>{{ end }}</div></div>
+    <div class="score"><i></i><b></b></div>
+    <output aria-live="polite"></output>
+  </div>
+</div>
+<noscript>玉子选 THH，你选 TTH。想一想，连续抛出两个 T 以后，谁还可能赢？</noscript>

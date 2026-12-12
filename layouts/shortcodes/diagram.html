@@ -1,4 +1,5 @@
 {{- $which := .Get 0 -}}
-<figure class="diagram" data-figure="{{ $which }}">
+{{- .Page.Store.Add "labs" (slice $which) -}}
+<figure id="lab-{{ $which }}" class="diagram" data-figure="{{ $which }}">
   {{ partial (printf "figures/%s.html" $which) . }}
 </figure>

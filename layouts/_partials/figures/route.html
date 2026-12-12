@@ -1,0 +1,6 @@
+<figcaption>堵多久，导航才会建议绕行？</figcaption>
+<p>这张简化路网用分钟作边权，沿箭头从 S 开到 T。给上路增加堵车时间，再逐步运行 Dijkstra。圈内是从起点出发的暂定用时，实心表示已确定。</p>
+<svg viewBox="0 0 400 224" role="img" aria-label="五个路口组成的有向路网，随拥堵和算法进度更新最短路线"></svg>
+<div class="actions" hidden><label>上路延误 <input type="range" min="0" max="90" value="60" step="5"></label>
+<button data-step>逐步搜索</button><button data-finish>直接看结果</button></div>
+<output aria-live="polite">上路畅通时用时 60 分钟，绕行用时 90 分钟。上路延误超过 30 分钟就值得绕行。</output>

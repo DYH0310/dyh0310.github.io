@@ -7,6 +7,8 @@ from xml.etree import ElementTree as ET
 PUBLIC = Path(__file__).resolve().parents[1] / "public"
 SITE = "https://dyh0310.github.io/"
 errors = []
+experiments = set()
+lab_links = set()
 
 
 class Page(HTMLParser):
@@ -17,6 +19,12 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        lab = attrs.get("id", "")
+        if lab.startswith("lab-"):
+            key = (self.file, lab)
+            if key in experiments:
+                errors.append(f"Duplicate experiment in {self.file}: {lab}")
+            experiments.add(key)
         dest = attrs.get("href") or attrs.get("src")
         if tag == "meta" and attrs.get("http-equiv") == "refresh":
             dest = attrs["content"].split("url=")[-1]
@@ -33,6 +41,8 @@ class Page(HTMLParser):
         file = PUBLIC / unquote(url.path).lstrip("/")
         if file.is_dir():
             file /= "index.html"
+        if url.fragment.startswith("lab-"):
+            lab_links.add((file, url.fragment))
         if not file.is_file():
             errors.append(f"Missing resource in {self.file}: {dest}")
 
@@ -49,6 +59,10 @@ posts = {urljoin(SITE, file.parent.relative_to(PUBLIC).as_posix() + "/")
 if not posts or set(links) != posts or len(links) != len(posts):
     errors.append("RSS and article list differ")
 ET.parse(PUBLIC / "sitemap.xml")
+for file, lab in lab_links - experiments:
+    errors.append(f"Missing experiment in {file}: {lab}")
+for file, lab in experiments - lab_links:
+    errors.append(f"No link to experiment in {file}: {lab}")
 if errors:
     raise SystemExit("\n".join(errors))
-print(f"Checked {len(posts)} posts, RSS, sitemap, internal URLs and assets.")
+print(f"Checked {len(posts)} posts, {len(experiments)} experiments, RSS, sitemap, internal URLs and assets.")

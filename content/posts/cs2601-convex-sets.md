@@ -5,7 +5,6 @@ topic: "最优化"
 description: "从二次型的梯度与 Hessian 出发，讨论局部极值的判定条件，最后证明仿射映射保持凸性。"
 source: "https://mp.weixin.qq.com/s/Y2h-Izr304as8g1BdbU9mg"
 byline: "怎么国庆还要学习"
-diagrams: true
 ---
 
 这学期旁听了两门比较硬的数学课（其实也没有硬到不可接受的地步，一门是I3E朋友推荐的线性优化和凸优化，另一门是John班同学推荐并且自己也需要听的概率论）

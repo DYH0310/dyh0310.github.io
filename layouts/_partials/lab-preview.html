@@ -1,0 +1,50 @@
+{{/* Small, noninteractive sketches for posts without a cover. */}}
+<svg class="sketch" viewBox="0 0 180 100" aria-hidden="true" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  {{ if eq . "duel" }}
+    {{ range $i, $side := slice "T" "T" "H" }}
+      <g transform="translate({{ add 40 (mul 50 $i) }} 50)" {{ if eq $side "H" }}style="color:var(--red)"{{ end }} stroke="currentColor">
+        <circle r="21"/><circle r="17.5" stroke-width=".7"/>
+        <text y="7" text-anchor="middle" fill="currentColor" stroke="none" font-family="Georgia, serif" font-size="21" font-style="italic">{{ $side }}</text>
+      </g>
+    {{ end }}
+  {{ else if eq . "margin" }}
+    <path d="M50 10L90 90H130L90 10Z" fill="var(--teal)" fill-opacity=".1" stroke="none"/>
+    <path d="M70 10L110 90" stroke="var(--ink)"/><path stroke-dasharray="3 4" d="M50 10L90 90M90 10L130 90"/>
+    <path class="dots" d="M30 28h0 M50 50h0 M68 46h0 M40 73h0 M77 64h0"/>
+    <path class="dots hot" d="M112 54h0 M103 36h0 M133 20h0 M141 63h0 M148 40h0"/>
+  {{ else if eq . "risk" }}
+    <path d="M24 80H156M24 20V80" stroke="var(--muted)" stroke-width="1"/>
+    <path d="M24 80L156 50"/><path class="hot" d="M24 20L156 80"/>
+    <path d="M112 60V80" stroke-dasharray="3 4"/><circle cx="112" cy="60" r="4" fill="var(--paper)"/>
+  {{ else if eq . "fit" }}
+    <path d="M22 66L158 21" stroke-dasharray="4 4"/><path class="hot" d="M22 50L158 66"/>
+    <path class="dots" d="M26 63h0 M48 62h0 M60 46h0 M79 40h0 M91 49h0 M105 32h0 M116 37h0"/>
+    <circle class="hot" cx="153" cy="80" r="4" fill="var(--red)"/>
+  {{ else if eq . "split" }}
+    <path d="M90 18V33H52V50M90 33H128V50M52 50V65H30V80M52 65H74V80M128 50V65H106V80M128 65H150V80"/>
+    <path class="dots" d="M90 18h0 M52 50h0 M128 50h0 M30 80h0 M106 80h0" style="stroke-width:12"/>
+    <path class="dots hot" d="M74 80h0 M150 80h0" style="stroke-width:12"/>
+  {{ else if eq . "xor" }}
+    <path d="M35 24H90L145 50L90 76H35L90 24M35 24L90 76" stroke-width="1.2"/>
+    <g fill="var(--paper)"><circle cx="35" cy="24" r="10"/><circle cx="35" cy="76" r="10"/><circle cx="90" cy="24" r="10"/><circle cx="90" cy="76" r="10"/><circle class="hot" cx="145" cy="50" r="11"/></g>
+    <path class="dots hot" d="M35 24h0 M90 24h0 M145 50h0"/>
+  {{ else if eq . "projection" }}
+    <path d="M18 86L162 14" class="hot"/>
+    <path d="M34 52L44.4 72.8M66 78L59.6 65.2M76 32L86 52M108 52L103.6 43.2M132 16L137.2 26.4M151 40L142.8 23.6" stroke-dasharray="2 3"/>
+    <path class="dots" d="M34 52h0 M66 78h0 M76 32h0 M108 52h0 M132 16h0 M151 40h0"/>
+  {{ else if eq . "inverse" }}
+    <path d="M22 85H158M22 12V85" stroke="var(--muted)" stroke-width="1"/>
+    <path d="M32 11Q39 70 155 79" class="hot"/><path d="M22 85C38 12 51 70 155 79"/>
+  {{ else if eq . "vc" }}
+    <rect x="59" y="21" width="62" height="58" rx="4" fill="var(--teal)" fill-opacity=".1" stroke-dasharray="3 4"/>
+    <path d="M16 50H164" stroke="var(--muted)"/>
+    <path class="dots" style="stroke-width:14" d="M73 50h0 M107 50h0"/><path class="dots hot" style="stroke-width:14" d="M39 50h0 M141 50h0"/>
+  {{ else if eq . "shapley" }}
+    <path d="M30 26H70M30 50H90M30 74H50" stroke-width="13"/>
+    <path d="M83 26H110M103 50H130" stroke-width="13" class="hot"/>
+  {{ else if eq . "convex" }}
+    <path d="M28 18H72V62H108V18H152V82H28Z" fill="var(--teal)" fill-opacity=".12"/>
+    <path d="M46 54L134 32"/><path class="hot" stroke-dasharray="3 3" d="M72 47.5L108 38.5"/>
+    <path class="dots hot" d="M46 54h0 M134 32h0 M90 43h0"/>
+  {{ end }}
+</svg>

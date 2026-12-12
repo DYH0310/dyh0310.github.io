@@ -1,0 +1,16 @@
+duel: 挑战硬币游戏
+coin: 走一遍状态图
+margin: 找最大间隔
+risk: 调整误判代价
+fit: 拖动离群点
+split: 选择分割点
+xor: 试算异或
+projection: 旋转投影轴
+clusters: 手动迭代 K-means
+inverse: 放大噪声
+vc: 给样本贴标签
+pac: 圆盘采样
+shapley: 分一笔奖金
+convex: 找凸集反例
+cpu: 排 CPU 时间片
+route: 模拟堵车

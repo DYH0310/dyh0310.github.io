@@ -5,7 +5,6 @@ topic: "机器学习"
 description: "从实数轴上的四个点出发，讨论 VC 维、强凸性、PAC 学习和神经网络的函数逼近。"
 source: "https://mp.weixin.qq.com/s/k6WJUb419dfBOnrpNlRFdQ"
 byline: "我要睡大觉"
-diagrams: true
 ---
 
 最近不务正业的学了一点机器学习:)

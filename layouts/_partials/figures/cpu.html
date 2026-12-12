@@ -1,0 +1,6 @@
+<figcaption>把长任务挪到队尾，谁少等了多久？</figcaption>
+<p>每格代表 1 毫秒。选一种调度方式，比较三个进程在运行前和运行中各等了多久。再把轮转时间片拉到 30 毫秒看看。</p>
+<svg viewBox="0 0 400 224" role="img" aria-label="三个进程沿时间轴的运行区间和等待时间"></svg>
+<div class="actions" hidden><label>调度方式 <select><option value="abc">先来先服务</option><option value="bca">短作业优先</option><option value="rr" selected>时间片轮转</option></select></label>
+<label>时间片 <input type="range" min="1" max="30" value="1"></label></div>
+<output aria-live="polite">轮转时间片为 1 毫秒时，A、B、C 分别等待 2、1、2 毫秒。</output>

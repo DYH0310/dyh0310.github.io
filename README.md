@@ -33,11 +33,11 @@ python tools/preview.py
 | `content/_index.md`、`content/about.md` | 首页简介与关于我 |
 | `data/cv.yaml` | 实习、研究、论文状态和部分奖项，按工作区中文简历整理 |
 | `content/posts/` | 公开文章，正文使用 Markdown |
-| `archive/` | 旧站 16 份原稿，未加入公开构建 |
+| `archive/` | 旧站原稿与本次移出的 17 篇文章（`selection-2026/`），不参与站点构建 |
 | `layouts/`、`assets/style.css` | 页面模板、排版、窄屏适配与夜间模式 |
 | `assets/images/`、`static/mark.svg` | 三幅生成插画原图与站标，构建时由 Hugo 输出 WebP 图片 |
 
-增加文章时，在 `content/posts/` 下复制一篇并修改文件名、标题、日期、分类（`topic`）、摘要（`description`）与正文。`cover` 对应 `assets/images/` 下 PNG 文件的文件名，不含扩展名。删除该字段可使用纯文字版。首页依日期倒序展示最近三篇，目录按年份归档。简历原件、学校邮箱与手机号未加入站点。
+增加文章时，在 `content/posts/` 下复制一篇并修改文件名、标题、日期、分类（`topic`）、摘要（`description`）与正文。`cover` 对应 `assets/images/` 下 PNG 文件的文件名，不含扩展名。没有封面时，目录优先显示首个实验的示意图。首页依日期倒序展示最近三篇，目录按年份归档。简历原件、学校邮箱与手机号未加入站点。
 
 ## 公众号文章与图解
 
@@ -47,7 +47,16 @@ python tools/preview.py
 
 行内公式使用 `$...$`，独立公式用单独成行的 `$$` 包围。Hugo 在构建时生成 MathML。公式转换失败时保留 TeX 源码。
 
-在文章头部设置 `diagrams: true`，在正文独立一行插入 `{{< diagram "coin" >}}`。可选图解有 `coin`（硬币状态）、`vc`（区间分类）、`pac`（圆环采样）和 `shapley`（边际贡献）。图形在 `layouts/_partials/figures/`，交互逻辑在 `assets/diagrams.js`，每种图解在同一篇文章内使用一次。另有 convex（凸集）、xor（异或网络）、projection（主成分投影）、clusters（K-means）、inverse（伪逆与岭回归）。机器学习系列导航按 mlPart 排序，mlTopic 为各篇导航标题。
+在正文独立一行插入 `{{< diagram "coin" >}}`。Hugo 自动生成文章目录和正文开头的跳转链接，按出现顺序排列。每个图解在同一篇文章中使用一次。机器学习系列导航按 `mlPart` 排序，`mlTopic` 显示各篇主题。
+
+| 内容 | 图解名称 |
+| --- | --- |
+| 机器学习 I 至 IV | `margin`、`risk`、`fit`、`split` |
+| 机器学习 V 至 VII | `xor`、`projection`、`clusters`、`inverse` |
+| 学习理论、模型解释与凸集 | `vc`、`pac`、`shapley`、`convex` |
+| 硬币对局、状态图、调度与导航 | `duel`、`coin`、`cpu`、`route` |
+
+图解模板在 `layouts/_partials/figures/`，跳转文案在 `data/labs.yaml`，目录缩略图在 `layouts/_partials/lab-preview.html`。首页和硬币文章共用 `assets/duel.js`，其余实验使用 `assets/diagrams.js`。所有计算都在浏览器内完成。
 
 ## 设计参考与发布
 
