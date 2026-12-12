@@ -34,7 +34,6 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--red); outline-off
 h1,h2,h3,p { margin:0 }
 h1,h2,h3 { font-family:var(--serif); line-height:1.35; font-weight:700 }
 h1 { font-size:clamp(42px,4.1vw,59px); letter-spacing:.045em }
-h1 em { color:var(--red); font:italic .47em/1.2 "Baskerville","Times New Roman",serif; letter-spacing:.012em; white-space:nowrap; margin-left:3px }
 h2 { font-size:26px; letter-spacing:.07em }
 h3 { font-size:24px; letter-spacing:.025em }
 img { display:block; height:auto; max-width:100% }

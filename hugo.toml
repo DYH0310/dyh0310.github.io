@@ -8,10 +8,9 @@ disableKinds = ['taxonomy', 'term']
 enableRobotsTXT = true
 
 [params]
-  authorName = "戴逸航"
-  romanName = "Dai Yihang"
+  authorName = "Dai Yihang"
   github = "https://github.com/DYH0310"
-  description = "戴逸航的个人博客。上海交通大学安泰经济与管理学院，大数据管理与应用。"
+  description = "Dai Yihang 的个人博客。上海交通大学安泰经济与管理学院，大数据管理与应用。"
 
 [outputs]
   home = ['HTML','RSS']

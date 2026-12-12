@@ -1,4 +1,4 @@
-# twilighty · 戴逸航的个人博客
+# twilighty · Dai Yihang 的个人博客
 
 本地改版基于 [DYH0310/dyh0310.github.io](https://github.com/DYH0310/dyh0310.github.io) 的提交 `1ddc5962e060aa8bb9ee2d7eed259f441e30e55e`。新版在本地 `redesign/editorial` 分支开发，发布分支为 `main`。
 

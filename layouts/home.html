@@ -3,7 +3,7 @@
     {{ $painting := (resources.Get "images/art.png").Process "webp q92" }}
     <img class="painting" alt="" src="{{ $painting.RelPermalink }}" width="{{ $painting.Width }}" height="{{ $painting.Height }}" fetchpriority="high">
     <div class="bio">
-      <h1>{{ site.Params.authorName }} <em lang="en">{{ site.Params.romanName }}</em></h1>
+      <h1 lang="zh-Latn">{{ site.Params.authorName }}</h1>
       {{ .Content }}
       {{ partial "contact" . }}
     </div>
