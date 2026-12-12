@@ -1,5 +1,5 @@
 ---
-title: "随机掉落的机器学习题目解答"
+title: "从四个点到一个圆盘 · 机器学习理论选题"
 date: "2026-04-11T23:32:00+08:00"
 topic: "机器学习"
 description: "从实数轴上的四个点出发，讨论 VC 维、强凸性、PAC 学习和神经网络的函数逼近。"
@@ -7,177 +7,100 @@ source: "https://mp.weixin.qq.com/s/k6WJUb419dfBOnrpNlRFdQ"
 byline: "我要睡大觉"
 ---
 
-最近不务正业的学了一点机器学习:)
+这几道题选自 2025 年秋季求真书院人工智能资格考试的机器学习理论部分。我最喜欢第 9 题。拿纸画四个点，随便写上正负号，你能用一个区间把它们分对吗？
 
-QIUZHEN QUALIFY EXAM FOR ARTIFICIAL INTELLIGENCE-FALL 2025
+## 热身 · 模型复杂度
 
-机器学习理论部分（Part A) 个人解答
+前八道选择题里，有几对概念很容易混在一起。把它们放回训练过程，就比较好记了。
 
-## Part1 Warm-Up Questions
+- **偏差与方差**。限制模型的自由度，常常能让它对样本扰动更稳定，代价是可能拟合不了真实关系。选哪种算法，得看任务和数据分布。
+- **经验风险与泛化**。训练集上的平均损失是经验风险。在标签含噪声时，学习目标可以是追上假设类中风险最低的模型。把标签随机打乱再试着拟合，则能帮助理解 Rademacher 复杂度。
+- **VC 维与增长函数**。在 $d$ 维空间中，仿射半空间的 VC 维为 $d+1$。固定有限的 VC 维后，假设类在 $m$ 个点上能产生的标记数至多按多项式增长。
+- **优化与学习**。凸性给了我们分析优化算法收敛性的工具。一个最小点对新数据表现如何，还要回到泛化问题。
 
-1. (a) Increasing model bias reduces variance but increases approximation error
-2. (c) There is no universally superior learning algorithm across all tasks
-3. (a) It measures how well a hypothesis class fits random labels
-4. (b) The average loss on the training sample
-5. (b) The VC dimension of halfspaces in $R^d$ is exactly d+1
-6. (c) The goal is to compete with the best hypothesis in the class, even if labels are noisy
-7. (b) It ensures convergence under certain convexity assumptions
-8. (b) The growth function τH(m) is bounded polynomially in m once m > d
+## 第 9 题 · 一个区间能打散几点？
 
-## Part II
+允许在数轴上任选闭区间 $[a,b]$。区间内的点取同一标签，区间外的点取相反标签，内外正负可以对调。求这个假设类的 VC 维。
 
-## Q9
+先看三点。若标记相同，用一个区间包住三点即可。若有两种标记，必定有一个点与另外两个不同。单独圈住它，给区间内指定这个点的标记就行。所以三点的八种标记全部可以实现。
 
-考虑实数轴上的任意三点 $x_1 < x_2 < x_3$ ，我们总能在假设类 $H$ 中的一个假设 $h$，将这三点打散，此处不再赘述。
-
-考虑在实数轴上的四点，不妨设 $x_1 < x_2 < x_3 < x_4$（因为我们总能将其按照从大到小排序），若其标签为 $(+1,-1,+1,-1)$
-
-（a）若使 $x_1, x_3$ 标记为 $+1$，那么 $[x_1, x_3]\subseteq [a,b]$，则这迫使了 $x_2$ 的标记为 $+1$，与假设不符
-
-（b）若是 $x_2,x_4$ 标记为 $-1$，那么 $[x_2, x_4]\subseteq [a,b]$，则这迫使了 $x_3$ 的标记为 $-1$，与假设不符
-
-综上，可以证明 $\text{VCdim}(H)=3$
+再看任意四个依次排好的点。沿数轴从左向右走，只有进入和离开区间时才会变号，最多两次。交替标记 $(+,-,+,-)$ 需要变号三次，因此四点无法打散，VC 维恰为 $3$。把下面任意一个符号翻过来看看。
 
 {{< diagram "vc" >}}
 
-## Q10
+## 第 10 题 · 强凸性保留了什么？
 
-（a）计算 $f(\mathbf{w})=\lambda \sum_{i=1}^d w_i^2$ 的梯度：
-
-$$
-\nabla f(\mathbf{w})=2\lambda \mathbf{w}
-$$
-
-计算其Hessian矩阵，有：
+先看回归里常用的二次惩罚 $f(w)=\lambda\sum_{i=1}^d w_i^2$，其中 $\lambda>0$。求两次导数，
 
 $$
-\nabla^2 f(\mathbf{w})=2\lambda I
+\nabla f(w)=2\lambda w,\qquad \nabla^2 f(w)=2\lambda I.
 $$
 
-根据strongly convex的二阶判定条件，可得 $f(\mathbf{w})$ 是 $2\lambda-$ strongly convex的
+Hessian 的最小特征值是 $2\lambda$，所以这个惩罚项是 $2\lambda$ 强凸的。给它加一个凸的训练损失，目标函数还保留多少曲率？
 
-（b）回归定义：
-
-由于 $f$ 是 $\lambda-$ strongly convex的，因此对任意 $w,v\in R^d$ 我们有：
+更一般地，设 $f$ 是 $\mu$ 强凸函数，$g$ 是凸函数，两者均可微。对任意两点 $w,v$，由定义有
 
 $$
-f(w)\geq f(v)+\nabla f(v)^T (w-v)+\frac{\lambda}{2} ||w-v||^2
+\begin{aligned}
+ f(w)&\ge f(v)+\nabla f(v)^\top (w-v)+\frac{\mu}{2}\|w-v\|^2,\\
+ g(w)&\ge g(v)+\nabla g(v)^\top (w-v).
+\end{aligned}
 $$
 
-由于 $g$ 是凸函数，因此对任意 $w,v\in R^d$ 我们有：
+把两行相加，令 $h=f+g$，就得到
 
 $$
-g(w)\geq g(v)+\nabla g(v)^T (w-v)
+h(w)\ge h(v)+\nabla h(v)^\top(w-v)+\frac{\mu}{2}\|w-v\|^2.
 $$
 
-因此 $h=f+g$，即对于任意 $w,v\in R^d$ 我们有：
+二次项原封不动地保留了下来。再令 $v$ 取为无约束极小点 $u$，此时 $\nabla h(u)=0$，于是
 
 $$
-h(w)=f(w)+g(w) \geq f(v)+\nabla f(v)^T (w-v)+\frac{\lambda}{2} ||w-v||^2+g(v)+\nabla g(v)^T (w-v)
+h(w)-h(u)\ge \frac{\mu}{2}\|w-u\|^2.
 $$
 
-即对于任意 $w,v\in R^d$：
+如果你知道当前目标值离最优值只差 $\eta$，这个不等式还有个直接的用处。参数离最优点的距离至多是 $\sqrt{2\eta/\mu}$。
+
+## 第 11 题 · 圆盘边缘会被漏掉吗？
+
+设样本独立同分布，真实分类器把以原点为圆心、半径为 $r^\star$ 的闭圆盘内的点标为正类。用能包住所有训练正例的最小同心圆盘作预测；若没有正例，先把所有点判为负类。
+
+这个规则只会漏掉正例。先假设半径连续分布，且正类概率大于 $\epsilon$。从真实圆盘的边缘往里取一个概率质量恰为 $\epsilon$ 的圆环。只要有一个训练点落进圆环，学到的半径就足够大，漏掉的概率质量至多为 $\epsilon$。其余训练点落在圆心附近或者真实圆盘之外都可以。
+
+对于离散分布，选取从外向内累计正类概率首次达到 $\epsilon$ 的临界半径，把临界圆周也计入外圈。这样外圈的概率至少为 $\epsilon$，严格在临界圆周以外的正类概率至多为 $\epsilon$。如果正类总概率本来就不超过 $\epsilon$，即使漏掉全部正例也已满足误差要求。
+
+于是有
 
 $$
-h(w)\geq h(v)+(\nabla f(v)+\nabla g(v))^T(w-v)+\frac{\lambda}{2} ||w-v||^2
+P\bigl(L_D(h_S)>\epsilon\bigr)\le(1-\epsilon)^m\le e^{-m\epsilon}.
 $$
 
-即对于任意 $w,v\in R^d$：
-
-$$
-h(w)\geq h(v)+\nabla h(v)^T(w-v)+\frac{\lambda}{2} ||w-v||^2
-$$
-
-这就证明了 $h=f+g$ 是 $\lambda-$ strongly convex的。
-
-（c）由于 $u$ 是 $f$ 的极小值点，很自然的，我们有：
-
-$$
-\nabla f(u)=0
-$$
-
-回归定义，对任意 $w,v\in R^d$ 我们有：
-
-$$
-f(w)\geq f(v)+\nabla f(v)^T (w-v)+\frac{\lambda}{2} ||w-v||^2
-$$
-
-令 $v=u$，代入不等式，考虑到$\nabla f(u)=0$，我们就有：
-
-$$
-f(w)\geq f(u)+\frac{\lambda}{2} ||w-u||^2
-$$
-
-这就是本题要求的不等式
-
-## Q11
-
-这个假设是可实现的，即存在真实半径 $r^{\star}$，使得对任意的 $||x_i||>r^{\star}$，$y_i=0$；而对任意的 $||x_i||< r^{\star}$，$y_i=1$
-
-我们只需要选择一个ERM假设 $h_{r_S}$，其中 $r_S$ 是所有训练集中标记为 $1$ 的点中，距离原点最远的点的距离
-
-接下来我们考虑证明，当训练样本量 $m$ 足够大的时候，该误差大于 $\epsilon$ 的概率小于 $\delta$，即 $P[L_D(h_{r_S}) > \epsilon]\le \delta$
-
-我们考虑什么情况下，该误差会大于 $\epsilon$，即存在一个临界距离 $r_{\epsilon}$，使得 $P[r_{\epsilon} < ||x|| < r^{\star}] = \epsilon$，然后所有的 $m$ 个点都落在了 $r_{\epsilon}$ 以内的同心圆，该概率为 $(1-\epsilon)^m$
-
-为了满足 PAC 可学习的要求，我们需要：
-
-$$
-(1-\epsilon)^m\le \delta
-$$
-
-使用我们熟知的不等式，我们可以得到：
-
-$$
-(1-\epsilon)^m\le e^{-m\epsilon}
-$$
-
-即
-
-$$
-e^{-m\epsilon}\le \delta
-$$
-
-两边取对数，即有：$m_{H}(\epsilon,\delta)\le \frac{\log (1/\delta)}{\epsilon}$，即证。
+取 $m\ge\lceil\log(1/\delta)/\epsilon\rceil$ 就足够了。比如 $\epsilon=0.1,\ \delta=0.05$，指数上界给出 30 个样本。直接用 $0.9^m$ 算，29 个就够了。拖动下面的滑块，看看 28 和 29 的差别。
 
 {{< diagram "pac" >}}
 
-## Q12 不会
+## 第 13 题 · 用小方块逼近函数
 
-**数学基础太差了，惩罚一块华为手表！**
-
-## Q13
-
-由于 $f$ 是 $\rho$-Lipschitz连续的，这意味着对于任意 $x, y \in [-1, 1]^n$，都有：
+给定 $[-1,1]^n$ 上的 $\rho$-Lipschitz 函数 $f$，怎样用一个小网络把一致误差控制在 $\epsilon$ 以内？先考虑用阶跃函数作激活的构造。对任意 $x,y$，有
 
 $$
-|f(x) - f(y)| \le \rho \|x - y\|_2 \le \rho \sqrt{n} \|x - y\|_\infty
+|f(x)-f(y)|\le\rho\|x-y\|_2\le\rho\sqrt n\|x-y\|_\infty.
 $$
 
-根据题目的提示，我们考虑将 $[-1,1]^n$ 划分为边长为 $\delta$ 的小方块，为了控制逼近误差，我们只需要有：
+把每一维等分成 $K$ 份，令 $\rho\sqrt n\cdot 2/K\le\epsilon$。在每个小方块中，用中心点的函数值代替整块的函数值，误差就不会超过 $\epsilon$。还剩一个细节，方块边界上的点究竟算在哪一块？
+
+取阶跃函数 $s(t)=\mathbf 1\{t\ge 0\}$。区间统一取左闭右开，最右端一段包含端点 $1$。第一层在每个分点计算阶跃值。对于区间 $[a,b)$，两个输出之差
 
 $$
-\rho \sqrt{n}\delta \le \epsilon
+g_j(x_j)=s(x_j-a)-s(x_j-b)
 $$
 
-此后，在每个方块上，我们使用常数 $c_i=f(x_i)$ 来近似 $f(x)$ 即可。其中 $x_i$ 为方块的中心点
-
-接下来考虑具体的构造，首先在维度 $j$ 上的区间 $[a,b]$，我们考虑足够大的大数 $M$，令
+恰好表示第 $j$ 个坐标是否落在这段区间。最后一段直接用 $s(x_j-a)$。第二层把属于同一个方块的测试合起来，
 
 $$
-g_j(x_j)=\sigma(M(x_j-a))-\sigma(M(x_j-b))
+L_i(x)=s\left(\sum_{j=1}^n g_{ij}(x_j)-n+\frac12\right).
 $$
 
-接下来我们考虑构造方块的指示函数，即令
+只有全部坐标都落在对应区间，$L_i$ 才取 $1$。因此每个点都恰好激活一个方块，输出层用各方块中心 $c_i$ 的函数值加权，得到 $\hat f(x)=\sum_i f(c_i)L_i(x)$。
 
-$$
-L_i(x)=\sigma(M(\sum_{j=1}^n g_j(x_j)-n+0.5))
-$$
-
-由于 $M$ 为足够大的数，因此在所有指示函数 $g_j$ 都指示在方块在维度 $j$ 对应的区间上的时候，括号内得到 $0.5$，此时指示函数趋近于1，否则括号内为负数，输出趋近于0
-
-综上，我们可以构造一个三层的神经网络：
-
-1. 隐藏层1：计算每个方块在每个维度上的指示函数 $g_j$
-2. 隐藏层2：计算每个方块的指示函数 $L_i(x)$
-3. 输出层：输出 $\sum c_i L_i(x)$
+这种构造的代价也很直观。每一维只切十段，六维就有一百万个小方块。能构造出逼近函数，离能高效地学到它还有一段距离。

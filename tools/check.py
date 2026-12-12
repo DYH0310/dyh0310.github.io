@@ -9,6 +9,8 @@ SITE = "https://dyh0310.github.io/"
 errors = []
 experiments = set()
 lab_links = set()
+anchors = set()
+references = set()
 
 
 class Page(HTMLParser):
@@ -20,6 +22,11 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         lab = attrs.get("id", "")
+        if lab:
+            key = (self.file, lab)
+            if key in anchors:
+                errors.append(f"Duplicate id in {self.file}: {lab}")
+            anchors.add(key)
         if lab.startswith("lab-"):
             key = (self.file, lab)
             if key in experiments:
@@ -28,7 +35,7 @@ class Page(HTMLParser):
         dest = attrs.get("href") or attrs.get("src")
         if tag == "meta" and attrs.get("http-equiv") == "refresh":
             dest = attrs["content"].split("url=")[-1]
-        if not dest or dest.startswith("#"):
+        if not dest:
             return
         url = urlsplit(urljoin(self.url, dest))
         if url.netloc != urlsplit(SITE).netloc:
@@ -43,12 +50,18 @@ class Page(HTMLParser):
             file /= "index.html"
         if url.fragment.startswith("lab-"):
             lab_links.add((file, url.fragment))
+        if url.fragment:
+            references.add((file, unquote(url.fragment)))
         if not file.is_file():
             errors.append(f"Missing resource in {self.file}: {dest}")
 
 
 for page in PUBLIC.rglob("*.html"):
     Page(page).feed(page.read_text(encoding="utf-8"))
+for file, anchor in references - anchors:
+    errors.append(f"Missing anchor in {file}: {anchor}")
+if "《生成式人工智能及编程实践 2026年秋学期》" not in (PUBLIC / "index.html").read_text(encoding="utf-8"):
+    errors.append("Missing course watermark on homepage")
 for required in ("index.html", "posts/index.html", "about/index.html", "404.html"):
     if not (PUBLIC / required).is_file():
         errors.append("Missing page: " + required)

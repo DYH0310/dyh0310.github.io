@@ -56,8 +56,10 @@
     const probability = a/(a+b);
     score.style.setProperty('--wins',wins/10+'%');
     score.classList.add('played');
-    result.textContent = '你赢了 '+wins+' 局，理论胜率 '+(100*probability).toFixed(1)+'%。' +
-      (a > b ? '后手占优！' : a === b ? '双方机会相同。' : '试试把对方的前两枚移到你的后两位。');
+    const reply = flip(rival[1]) + rival.slice(0,2);
+    result.textContent = '你赢了 '+wins+' 局（'+(wins/10).toFixed(1)+'%），理论胜率 '+(100*probability).toFixed(1)+'%。' +
+      (a > b ? '你占优。换一组对手序列试试。' :
+        (a === b ? '双方机会相同。' : '玉子占优。') + '试试 '+reply+'，让后两枚接上玉子的开头。');
   };
   render();
   root.querySelector('.duel-match').hidden = false;

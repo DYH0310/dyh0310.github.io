@@ -1,4 +1,5 @@
 <div class="contact">
+  {{ if .IsHome }}<a class="more" href="{{ (site.GetPage "/posts").RelPermalink }}#ml">机器学习系列 {{ partial "icon" "next" }}</a>{{ end }}
   <a href="{{ site.Params.github }}">{{ partial "icon" "github" }}GitHub</a>
   {{ if .IsHome }}<a class="more" href="{{ (site.GetPage "/about").RelPermalink }}">个人经历 {{ partial "icon" "next" }}</a>{{ end }}
 </div>

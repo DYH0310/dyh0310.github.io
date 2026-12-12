@@ -1,9 +1,20 @@
 {{ define "main" }}
-  <div class="page-title"><h1>全部文章 <em lang="en">Writing</em></h1></div>
-  {{ range .RegularPages.GroupByDate "2006" }}
-    <section>
-      <div class="section-title"><h2>{{ .Key }}</h2><span>{{ len .Pages }} 篇</span></div>
-      {{ range .Pages.ByDate.Reverse }}{{ partial "entry" . }}{{ end }}
+  {{ $series := sort (where .RegularPages "Params.mlPart" "gt" 0) "Params.mlPart" }}
+  {{ $other := complement $series .RegularPages.ByDate.Reverse }}
+  {{ $groups := slice
+    (dict "id" "ml" "name" "机器学习系列" "pages" $series)
+    (dict "id" "theory" "name" "学习理论与最优化" "pages" (where $other "Params.topic" "in" (slice "机器学习" "最优化")))
+    (dict "id" "algorithms" "name" "概率与算法" "pages" (where $other "Params.topic" "not in" (slice "机器学习" "最优化"))) }}
+  <div class="page-title archive-title">
+    <h1>全部文章</h1>
+    <nav aria-label="按主题跳转">
+      {{ range $groups }}<a href="#{{ .id }}">{{ .name }} <span>{{ len .pages }}</span></a>{{ end }}
+    </nav>
+  </div>
+  {{ range $groups }}
+    <section aria-labelledby="{{ .id }}">
+      <div class="section-title"><h2 id="{{ .id }}">{{ .name }}</h2><a class="more" href="#main">回到目录 ↑</a></div>
+      {{ range .pages }}{{ partial "entry" . }}{{ end }}
     </section>
   {{ end }}
 {{ end }}

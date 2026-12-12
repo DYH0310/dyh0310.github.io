@@ -3,6 +3,7 @@
     <a class="more" href="{{ (site.GetPage "/posts").RelPermalink }}">{{ partial "icon" "back" }} 全部文章</a>
     <h1>{{ .Title }}</h1>
     {{ partial "meta" . }}
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
     {{ if .Params.mlPart }}
       <details class="ml-series">
         <summary>机器学习系列 · 第 {{ .Params.mlPart }} 篇 · {{ .Params.mlTopic }}</summary>
@@ -14,11 +15,19 @@
       </details>
     {{ end }}
     {{ partial "lab-links" . }}
+    {{ if gt (len .Fragments.Identifiers) 1 }}
+      <aside class="contents" aria-label="本文目录">
+        <strong>本文目录</strong>
+        {{ .TableOfContents }}
+        <a class="to-top" href="#main">回到开头 ↑</a>
+      </aside>
+    {{ end }}
     {{ with .Params.cover }}
       {{ $cover := (resources.Get (printf "images/%s.png" .)).Resize "1440x webp q87" }}
       <img class="cover" alt="" src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}">
     {{ end }}
     <div class="prose">{{ .Content }}</div>
+    <a class="more to-top" href="#main">回到开头 ↑</a>
     {{ if .HasShortcode "wx-image" }}
       {{ $pictures := resources.Get "pictures.js" | fingerprint }}
       <script defer src="{{ $pictures.RelPermalink }}"></script>

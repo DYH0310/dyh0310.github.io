@@ -1,6 +1,6 @@
 # twilighty · Dai Yihang 的个人博客
 
-本地改版基于 [DYH0310/dyh0310.github.io](https://github.com/DYH0310/dyh0310.github.io) 的提交 `1ddc5962e060aa8bb9ee2d7eed259f441e30e55e`。新版在本地 `redesign/editorial` 分支开发，发布分支为 `main`。
+网站地址为 [dyh0310.github.io](https://dyh0310.github.io/)，发布分支为 `main`。
 
 ## 本地运行
 
@@ -37,13 +37,13 @@ python tools/preview.py
 | `layouts/`、`assets/style.css` | 页面模板、排版、窄屏适配与夜间模式 |
 | `assets/images/`、`static/mark.svg` | 三幅生成插画原图与站标，构建时由 Hugo 输出 WebP 图片 |
 
-增加文章时，在 `content/posts/` 下复制一篇并修改文件名、标题、日期、分类（`topic`）、摘要（`description`）与正文。`cover` 对应 `assets/images/` 下 PNG 文件的文件名，不含扩展名。没有封面时，目录优先显示首个实验的示意图。首页依日期倒序展示最近三篇，目录按年份归档。简历原件、学校邮箱与手机号未加入站点。
+增加文章时，在 `content/posts/` 下复制一篇并修改文件名、标题、日期、分类（`topic`）、摘要（`description`）与正文。`cover` 对应 `assets/images/` 下 PNG 文件的文件名，不含扩展名。没有封面时，目录优先显示首个实验的示意图。首页依日期倒序展示最近三篇，文章目录按主题分组，机器学习系列从第 1 篇排到第 7 篇。正文的二级标题生成页内目录。简历原件、学校邮箱与手机号未加入站点。
 
 ## 公众号文章与图解
 
 批量导入可使用 Python 3.9+ 和 Beautiful Soup（`python -m pip install beautifulsoup4`）。运行 `python tools/import_wechat.py 文章目录` 读取浏览器保存的 HTML，也可以把目录替换为多个用空格分开的公开文章链接。导入器只收录带有本公众号名称、原文链接和发布日期的页面，自动跳过重复链接。新稿带有 `draft: true`，可用 `hugo server -D` 预览，确认后删除草稿字段。
 
-公众号文章的 `source` 指向首发链接，`byline` 保留该期署名。原图用 `{{< wx-image "图片网址" "1" >}}` 标记，在项目根目录运行 `python tools/wechat_images.py` 可将缺少的配图下载到 `static/wechat/文章文件名/`。重新构建时优先使用本地图片。打开文章时，浏览器自动从微信加载尚未下载的配图，加载失败时显示原图链接。
+公众号文章的 `source` 指向首发链接，`byline` 保留该期署名。原图用 `{{< wx-image "图片网址" "1" >}}` 标记，在项目根目录运行 `python tools/wechat_images.py` 可将缺少的配图下载到 `static/wechat/文章文件名/`。发布时 GitHub Actions 会在 Hugo 构建前运行此脚本。构建时优先使用本地图片。打开文章时，浏览器自动从微信加载尚未下载的配图，加载失败时显示原图链接。
 
 行内公式使用 `$...$`，独立公式用单独成行的 `$$` 包围。Hugo 在构建时生成 MathML。公式转换失败时保留 TeX 源码。
 

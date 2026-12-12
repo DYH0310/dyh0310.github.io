@@ -8,7 +8,7 @@
   {{ end }}
   <div class="summary">
     {{ partial "meta" . }}
-    <h3><a href="{{ .RelPermalink }}">{{ .Title }}{{ with .Params.mlTopic }} · {{ . }}{{ end }}</a></h3>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <p>{{ .Description }}</p>
     {{ partial "lab-links" . }}
   </div>

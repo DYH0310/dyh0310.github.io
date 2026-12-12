@@ -30,6 +30,8 @@ jobs:
           echo '9b82cf3211b2321f189a005dd157e6f4bd5c65f2bf5e9eefd2f5e0803c12103c  hugo.tar.gz' | sha256sum -c -
           tar -xzf hugo.tar.gz hugo
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Cache article illustrations for same-origin delivery
+        run: python3 tools/wechat_images.py
       - name: Build and check
         run: |
           hugo --minify --panicOnWarning

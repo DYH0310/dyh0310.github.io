@@ -33,6 +33,7 @@
   <footer class="foot wrap">
     <span>© {{ now.Year }} {{ site.Params.authorName }} <i>·</i> {{ site.Title }}</span>
     <a href="{{ "index.xml" | relURL }}">{{ partial "icon" "rss" }} RSS</a>
+    {{ if .IsHome }}<p class="course">《生成式人工智能及编程实践 2026年秋学期》</p>{{ end }}
   </footer>
   <script>
     const themeButton = document.getElementById('theme');

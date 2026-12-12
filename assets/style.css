@@ -57,14 +57,16 @@ svg { flex-shrink:0 }
 .painting { z-index:-1; position:absolute; width:68%; max-width:none; right:-3.8%; top:50%; transform:translateY(-50%); mix-blend-mode:multiply; mask-image:linear-gradient(to right,transparent,black 15%,black 90%,transparent 100%) }
 [data-theme=dark] .painting { filter:invert(1) hue-rotate(180deg); mix-blend-mode:screen; opacity:.76 }
 .bio { padding:34px 0 22px }
-.bio p { font-size:17px; line-height:2; letter-spacing:.03em; color:var(--text); margin:17px 0 26px }
+.bio p { font-size:16px; line-height:1.9; color:var(--text); margin:10px 0 20px }
+.bio p:first-of-type { font-size:14px; color:var(--muted); margin:9px 0 16px }
 .contact { gap:24px; font:16px/1.6 var(--roman); flex-wrap:wrap }
 .contact a,.more,.foot a,.adjacent a { gap:7px }
 .contact svg { width:18px; height:18px }
 .more { font:14px/1.8 var(--sans); width:fit-content; color:var(--red); letter-spacing:.05em }
 .more svg { width:18px; height:18px; transition:transform .2s }
 .more:hover svg { transform:translateX(3px) }
-.contact .more { border-left:1px solid var(--line); padding-left:22px }
+.contact .more:not(:first-child) { border-left:1px solid var(--line); padding-left:22px }
+.contact .more:first-child { font-weight:600 }
 .section-title { border-bottom:1px solid var(--line); padding-bottom:17px }
 .section-title span { color:var(--muted); font-size:14px }
 .entry { gap:30px; position:relative; padding:26px 0 }
@@ -84,11 +86,30 @@ svg { flex-shrink:0 }
 .foot { margin-top:56px; padding-block:26px 35px; font:14px/1.7 var(--roman),var(--sans); color:var(--muted); border-top:1px solid var(--line) }
 .foot i { margin:0 6px }
 .foot svg { width:15px; height:15px }
+.foot { flex-wrap:wrap; row-gap:13px }
+.course { flex-basis:100%; text-align:center; color:var(--text); font:15px/1.8 var(--sans) }
+.archive-title,.archive-title nav { display:flex; align-items:center; flex-wrap:wrap; gap:12px 32px }
+.archive-title { justify-content:space-between }
+.archive-title nav { font-size:15px; color:var(--teal) }
+.archive-title span { color:var(--muted); font:italic 16px var(--roman); margin-left:3px }
+.section-title h2,.prose h2 { scroll-margin-top:24px }
 .page-title { margin:62px 0 48px }
 .page-title h1 { font-size:44px }
 section+section { margin-top:44px }
 .reading { max-width:704px; margin:56px auto 24px }
 .reading h1 { font-size:clamp(30px,3.1vw,42px); margin:28px 0 14px; letter-spacing:.02em }
+.lead { color:var(--text); margin-top:1.1em; line-height:1.9 }
+.contents { margin-top:1.6em; padding:1em 0; border-block:1px solid var(--line); color:var(--text); font:14px/1.75 var(--sans) }
+.contents ul { padding:0; margin:.5em 0 0; list-style:none; display:flex; flex-wrap:wrap; gap:.4em 1.4em }
+.contents strong { color:var(--ink); letter-spacing:.08em }
+.contents a { display:block }
+.to-top { color:var(--red); margin-top:1em }
+.contents .to-top { display:none }
+@media(min-width:1240px) {
+  .contents { position:sticky; top:2rem; float:right; width:min(210px,16vw); margin:0 calc(-1 * min(210px,16vw) - 38px) 0 0; padding:0 0 0 16px; border:0; border-left:1px solid var(--line); max-height:85vh; overflow:auto }
+  .contents ul { display:grid; gap:.65em }
+  .contents .to-top { display:block }
+}
 .cover { width:100%; margin:34px 0; border-radius:3px }
 .prose { margin-top:30px; font-size:17px; line-height:2.05; letter-spacing:.025em; color:var(--text); overflow-wrap:anywhere }
 .prose p { margin:1.2em 0 }
@@ -114,7 +135,8 @@ section+section { margin-top:44px }
 @media(max-width:980px) {
   .wrap { width:89% }
   .painting { width:60%; right:-4.8% }
-  .bio p { font-size:16px }
+  .bio p { font-size:15px }
+  .bio .contact { gap:14px }
   .entry { gap:22px }
   .entry :is(img,.sketch) { width:24%; aspect-ratio:1.55 }
   .summary p { font-size:14px }
@@ -133,7 +155,7 @@ section+section { margin-top:44px }
   .bio { padding:38px 0 16px }
   .bio p { margin:12px 0 18px; font-size:16px; line-height:1.9 }
   .contact { gap:18px }
-  .contact .more { padding-left:17px }
+  .contact .more:not(:first-child) { padding-left:14px }
   h2 { font-size:23px }
   .section-title { padding-bottom:13px }
   .entry { gap:17px; padding:20px 0 }
@@ -164,7 +186,12 @@ section+section { margin-top:44px }
   .bio p { font-size:clamp(13px,3.9vw,16px); letter-spacing:0 }
   .painting { width:110%; margin:5px -5% 0 }
   .contact { gap:14px; font-size:15px }
-  .contact .more { padding-left:14px }
+  .bio .contact { gap:10px }
+  .contact .more:not(:first-child) { padding-left:10px }
+  .contact .more { letter-spacing:0 }
+  .contact a { gap:4px }
+  .archive-title nav { gap:8px 16px; font-size:14px }
+  .course { font-size:13px }
   .entry { position:relative; display:block; min-height:124px }
   .entry :is(img,.sketch) { position:absolute; width:27%; height:74px; right:0; top:20px }
   .entry:has(img,.sketch) .summary :is(h3,.meta) { padding-right:31% }
@@ -271,6 +298,7 @@ section+section { margin-top:44px }
 .diagram[data-figure=duel] { margin-inline:0; container-type:inline-size }
 .duel-board { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:5%; margin-top:1em }
 .duel-board p { margin:0 0 1.2em; line-height:1.95 }
+.duel-board .duel-tip { color:var(--teal); font-size:14px; margin:-.6em 0 1em }
 .duel-board .actions:not([hidden]) { justify-content:flex-start }
 .duel-board .run:enabled { background:var(--teal); border-color:var(--teal); color:var(--paper) }
 .duel-board .run:hover:enabled { background:var(--red); color:var(--paper) }
@@ -300,6 +328,7 @@ section+section { margin-top:44px }
   .duel-board { grid-template-columns:1fr; gap:1.5em }
   .duel-board>div:first-child { display:contents }
   .duel-board p { margin:0 }
+  .duel-board .duel-tip { margin:-.85em 0 0 }
   .duel-board .actions:not([hidden]) { order:3; justify-content:center }
   .duel-match { padding:0; border:0 }
 }
@@ -310,5 +339,6 @@ section+section { margin-top:44px }
 }
 
 @media (scripting:none) {
+  .duel-tip { display:none }
   .diagram[data-figure="xor"] svg, .diagram[data-figure="projection"] svg { display:none }
 }

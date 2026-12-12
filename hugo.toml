@@ -10,7 +10,11 @@ enableRobotsTXT = true
 [params]
   authorName = "Dai Yihang"
   github = "https://github.com/DYH0310"
-  description = "Dai Yihang 的个人博客。上海交通大学安泰经济与管理学院，大数据管理与应用。"
+  description = "Dai Yihang 的个人博客。用可以动手尝试的小实验，分享概率、算法和机器学习笔记。"
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
 
 [outputs]
   home = ['HTML','RSS']

@@ -7,11 +7,10 @@
   {{- if fileExists (printf "static/%s" $file) }}{{ $local = $file }}{{ end -}}
 {{- end -}}
 <figure class="original">
-  {{ if $local }}
-    <img src="{{ $local | relURL }}" alt="{{ .Page.Title }} · 原图 {{ $n }}">
-  {{ else }}
-    <a href="{{ $url }}" rel="noreferrer" aria-label="打开原文插图 {{ $n }}">
-      <img src="{{ $url }}" referrerpolicy="no-referrer" decoding="async" alt="微信原图 {{ $n }} ↗">
-    </a>
-  {{ end }}
+  <a href="{{ $url }}" rel="noreferrer" aria-label="打开原文插图 {{ $n }}">
+    <img src="{{ if $local }}{{ $local | relURL }}{{ else }}{{ $url }}{{ end }}"
+         {{ if $local }}{{ with (try (images.Config (printf "static/%s" $local))).Value }}width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }}
+         {{ if ne $n "1" }}loading="lazy"{{ end }}
+         referrerpolicy="no-referrer" decoding="async" alt="{{ .Page.Title }} · 图 {{ $n }}">
+  </a>
 </figure>
