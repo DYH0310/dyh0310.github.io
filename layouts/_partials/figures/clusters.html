@@ -1,0 +1,5 @@
+<figcaption>一轮 K-means 做了什么？</figcaption>
+<p>小点是样本，两个菱形是中心。先按距离为样本分组，再把中心移到各组的均值。观察两步中簇内平方误差 J 的变化。</p>
+<svg viewBox="0 0 400 207" role="img" aria-label="两簇样本与当前中心。虚线连接已分组的样本和所属中心。"></svg>
+<div class="actions" hidden><button data-step>分配样本</button><button data-restart>从头开始</button><button data-shuffle>换一组初始中心</button></div>
+<output aria-live="polite">每次分配或更新都不会增加 J。分组不再变化时，算法收敛到一个稳定解。</output>

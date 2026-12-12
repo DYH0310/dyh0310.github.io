@@ -1,0 +1,15 @@
+{{- $url := .Get 0 -}}
+{{- $n := .Get 1 -}}
+{{- $name := printf "wechat/%s/%s" .Page.File.ContentBaseName $n -}}
+{{- $local := "" -}}
+{{- range slice "webp" "png" "jpg" "gif" -}}
+  {{- $file := printf "%s.%s" $name . -}}
+  {{- if fileExists (printf "static/%s" $file) }}{{ $local = $file }}{{ end -}}
+{{- end -}}
+<figure class="original">
+  {{ if $local }}
+    <img loading="lazy" src="{{ $local | relURL }}" alt="{{ .Page.Title }} · 原图 {{ $n }}">
+  {{ else }}
+    <a href="{{ $url }}" rel="noreferrer" data-original="{{ $n }}" aria-label="打开原文插图 {{ $n }}">微信原图 {{ $n }} ↗</a>
+  {{ end }}
+</figure>

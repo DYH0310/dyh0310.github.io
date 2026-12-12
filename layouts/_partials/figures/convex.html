@@ -1,0 +1,17 @@
+<figcaption>连线会穿出集合吗？</figcaption>
+<p>固定集合里的两点 A、B，移动滑块，观察 P = (1 − t) A + t B。两张图使用相同的端点。</p>
+<svg viewBox="0 0 400 184" role="img" aria-label="左图矩形包含整条线段，右图矩形有一个凹口，部分线段落在集合之外">
+  {{ range $i := slice 0 1 }}
+  <g transform="translate({{ mul $i 200 }} 0)">
+    <path d="{{ if eq $i 0 }}M12 16H188V142H12Z{{ else }}M12 16H70V106H130V16H188V142H12Z{{ end }}" class="region"/>
+    <path d="M40 91L160 55" stroke="currentColor" stroke-width="1.7"/>
+    {{ if $i }}<path d="M70 82L130 64" stroke="var(--red)" stroke-width="3" stroke-dasharray="5 3"/>{{ end }}
+    <circle cx="40" cy="91" r="4" fill="currentColor"/><text x="40" y="116">A</text>
+    <circle cx="160" cy="55" r="4" fill="currentColor"/><text x="160" y="42">B</text>
+    <circle data-interpolate cx="100" cy="73" r="6" fill="var(--red)" stroke="var(--paper)" stroke-width="2"/>
+    <text class="label" x="100" y="169">{{ if $i }}非凸集{{ else }}凸集{{ end }}</text>
+  </g>
+  {{ end }}
+</svg>
+<div class="actions" hidden><label>t <input type="range" min="0" max="100" value="50"></label><button>取中点</button></div>
+<output aria-live="polite">t = 0.50 时，右图的中点落在凹口里。只要找到这样一对端点，就能判定集合非凸。</output>

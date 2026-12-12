@@ -1,0 +1,6 @@
+{{- $block := eq .Type "block" -}}
+{{- $tex := strings.TrimSpace .Inner -}}
+{{- $result := try (transform.ToMath $tex (dict "displayMode" $block "output" "mathml")) -}}
+{{- if $block }}<div class="equation" tabindex="0">{{ end -}}
+{{- with $result.Err }}<code>{{ $tex }}</code>{{ else }}{{ $result.Value | safeHTML }}{{ end -}}
+{{- if $block }}</div>{{ end -}}

@@ -1,0 +1,8 @@
+<figcaption>把点云压到一条直线上</figcaption>
+<p>转动投影轴。青色是中心化后的样本，橙色是它们在轴上的投影。虚线越短，投影丢掉的信息越少。</p>
+<svg viewBox="0 0 400 226" role="img" aria-label="二维点云在可旋转直线上的正交投影">
+  <path class="guide" d="M20 113H380 M200 8V218"/>
+  <g data-plot></g>
+</svg>
+<div class="actions" hidden><label>角度 <input type="range" min="0" max="180" step="0.1" value="75"></label><button>对准第一主成分</button></div>
+<output aria-live="polite">当投影方差最大时，样本到投影轴的平方距离之和最小。</output>

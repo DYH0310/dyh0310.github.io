@@ -1,0 +1,10 @@
+<figcaption>换个出场顺序，谁的贡献变了？</figcaption>
+<p>假设 A、B、C 分别带来 20、30、10 万元。A 和 B 都到场时，团队额外得到 40 万元。这 40 万元算给谁？</p>
+<div class="actions" hidden><label>加入顺序 <select aria-label="加入顺序">{{ range slice "ABC" "ACB" "BAC" "BCA" "CAB" "CBA" }}<option>{{ . }}</option>{{ end }}</select></label><button data-average>对六种顺序取平均</button></div>
+<div class="bars">
+  {{ range $i,$letter := slice "A" "B" "C" }}
+    <div class="bar"><strong>{{ $letter }}</strong><div><i style="width:{{ index (slice "20%" "30%" "10%") $i | safeCSS }}"></i><b style="width:{{ if eq $i 1 }}40%{{ else }}0%{{ end }}"></b></div><span>{{ index (slice 20 70 10) $i }}</span></div>
+  {{ end }}
+</div>
+<div class="legend"><span>独立贡献</span><span>协作增量</span></div>
+<output aria-live="polite">A → B → C 时，B 让合作成为可能，获得额外 40 万元。平均分配后，三人的 Shapley 值分别为 40、50、10 万元。</output>

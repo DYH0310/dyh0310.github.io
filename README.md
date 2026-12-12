@@ -37,7 +37,17 @@ python tools/preview.py
 | `layouts/`、`assets/style.css` | 页面模板、排版、窄屏适配与夜间模式 |
 | `assets/images/`、`static/mark.svg` | 三幅生成插画原图与站标，构建时由 Hugo 输出 WebP 图片 |
 
-两篇示例取材于原站同名路径下的笔记，保留原日期并重新编写正文。增加文章时，在 `content/posts/` 下复制一篇并修改文件名、标题、日期、分类（`topic`）、摘要（`description`）与正文。`cover` 对应 `assets/images/` 下 PNG 文件的文件名，不含扩展名。删除该字段可使用纯文字版。首页依日期倒序展示最近三篇，目录按年份归档。简历原件、学校邮箱与手机号未加入站点。
+增加文章时，在 `content/posts/` 下复制一篇并修改文件名、标题、日期、分类（`topic`）、摘要（`description`）与正文。`cover` 对应 `assets/images/` 下 PNG 文件的文件名，不含扩展名。删除该字段可使用纯文字版。首页依日期倒序展示最近三篇，目录按年份归档。简历原件、学校邮箱与手机号未加入站点。
+
+## 公众号文章与图解
+
+批量导入可使用 Python 3.9+ 和 Beautiful Soup（`python -m pip install beautifulsoup4`）。运行 `python tools/import_wechat.py 文章目录` 读取浏览器保存的 HTML，也可以把目录替换为多个用空格分开的公开文章链接。导入器只收录带有本公众号名称、原文链接和发布日期的页面，自动跳过重复链接。新稿带有 `draft: true`，可用 `hugo server -D` 预览，确认后删除草稿字段。
+
+公众号文章的 `source` 指向首发链接，`byline` 保留该期署名。原图用 `{{< wx-image "图片网址" "1" >}}` 标记，在项目根目录运行 `python tools/wechat_images.py` 可将缺少的配图下载到 `static/wechat/文章文件名/`。重新构建时优先显示本地图片，未下载的图片显示原图链接。读者也可点击文中的加载按钮，直接从微信获取本篇的插图。
+
+行内公式使用 `$...$`，独立公式用单独成行的 `$$` 包围。Hugo 在构建时生成 MathML。公式转换失败时保留 TeX 源码。
+
+在文章头部设置 `diagrams: true`，在正文独立一行插入 `{{< diagram "coin" >}}`。可选图解有 `coin`（硬币状态）、`vc`（区间分类）、`pac`（圆环采样）和 `shapley`（边际贡献）。图形在 `layouts/_partials/figures/`，交互逻辑在 `assets/diagrams.js`，每种图解在同一篇文章内使用一次。另有 convex（凸集）、xor（异或网络）、projection（主成分投影）、clusters（K-means）、inverse（伪逆与岭回归）。机器学习系列导航按 mlPart 排序，mlTopic 为各篇导航标题。
 
 ## 设计参考与发布
 

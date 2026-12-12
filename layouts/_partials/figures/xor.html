@@ -1,0 +1,18 @@
+<figcaption>两层网络怎样算出异或？</figcaption>
+<p>切换两个输入。上方的隐藏单元判断「至少一个为 1」，下方判断「两个都为 1」。输出层把两者相减。</p>
+<svg viewBox="0 0 400 193" role="img" aria-label="输入经过两个阈值单元，再相减得到异或值">
+  <g fill="none" stroke="currentColor" stroke-opacity=".48" stroke-width="1.5">
+    <path d="M54 49H142 M54 144H142 M54 49L142 144 M54 144L142 49 M259 49L337 96 M259 144L337 96"/>
+  </g>
+  <text class="label" x="35" y="18">x₁</text><text class="label" x="35" y="183">x₂</text>
+  <text x="298" y="58">+</text><text x="298" y="148">−</text>
+  {{ range $y := slice 49 144 }}
+    <g transform="translate(35 {{ $y }})" class="state"><circle r="19"/><text y="6"></text></g>
+  {{ end }}
+  <g class="state"><rect x="142" y="23" width="117" height="52" rx="6"/><text class="label" x="200" y="54"></text></g>
+  <g class="state"><rect x="142" y="118" width="117" height="52" rx="6"/><text class="label" x="200" y="149"></text></g>
+  <text class="label" x="359" y="60">输出</text>
+  <g class="state"><circle cx="359" cy="96" r="22"/><text x="359" y="102"></text></g>
+</svg>
+<div class="actions" hidden><button>x₁ = 1</button><button>x₂ = 0</button></div>
+<output aria-live="polite">两输入不同时结果为 1，相同时为 0。</output>

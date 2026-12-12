@@ -1,0 +1,14 @@
+<figcaption>四个点能排出多少种可实现的标记？</figcaption>
+<p>区间内的点取同一标签，区间外取相反标签。点击下方的正负号，试着让同一类点连成一段。</p>
+<svg viewBox="0 0 400 108" role="img" aria-label="四点依次排在数轴上，阴影表示可行的分类区间">
+  <rect data-interval x="0" y="20" height="56" width="0" rx="6" class="shade"/>
+  <path d="M14 48H386l-7 -4m7 4-7 4" stroke="currentColor" fill="none"/>
+  {{ range $i := seq 4 }}
+    <g class="sample" transform="translate({{ sub (mul $i 100) 50 }} 48)">
+      <circle r="16"/><text y="6">{{ if modBool $i 2 }}−{{ else }}+{{ end }}</text>
+      <text y="48">x{{ $i }}</text>
+    </g>
+  {{ end }}
+</svg>
+<div class="actions points" hidden>{{ range $i := seq 4 }}<button data-point="{{ $i }}">{{ if modBool $i 2 }}−{{ else }}+{{ end }}</button>{{ end }}</div>
+<output aria-live="polite">交替标记需要三次变号，区间的两个端点最多允许两次。16 种标记中有 14 种可以实现。</output>

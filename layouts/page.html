@@ -3,11 +3,32 @@
     <a class="more" href="{{ (site.GetPage "/posts").RelPermalink }}">{{ partial "icon" "back" }} 全部文章</a>
     <h1>{{ .Title }}</h1>
     {{ partial "meta" . }}
+    {{ if .Params.mlPart }}
+      <details class="ml-series">
+        <summary>机器学习系列 · 第 {{ .Params.mlPart }} 篇 · {{ .Params.mlTopic }}</summary>
+        <nav aria-label="机器学习系列">
+          {{ range sort (where site.RegularPages "Params.mlPart" "gt" 0) "Params.mlPart" }}
+            <a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ end }}>{{ .Params.mlPart }}　{{ .Params.mlTopic }}</a>
+          {{ end }}
+        </nav>
+      </details>
+    {{ end }}
     {{ with .Params.cover }}
       {{ $cover := (resources.Get (printf "images/%s.png" .)).Resize "1440x webp q87" }}
       <img class="cover" alt="" src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}">
     {{ end }}
     <div class="prose">{{ .Content }}</div>
+    {{ if .HasShortcode "wx-image" }}
+      {{ $pictures := resources.Get "pictures.js" | fingerprint }}
+      <script defer src="{{ $pictures.RelPermalink }}"></script>
+    {{ end }}
+    {{ with .Params.source }}
+      <footer class="origin">{{ with $.Params.byline }}{{ . }} · {{ end }}首发于 <a href="{{ . }}" rel="noreferrer">dyh的小站 ↗</a></footer>
+    {{ end }}
+    {{ if .Params.diagrams }}
+      {{ $figures := resources.Get "diagrams.js" | fingerprint }}
+      <script defer src="{{ $figures.RelPermalink }}"></script>
+    {{ end }}
     <nav aria-label="相邻文章" class="adjacent">
       {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ partial "icon" "back" }} {{ .Title }}</a>{{ end }}
       {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon" "next" }}</a>{{ end }}

@@ -1,0 +1,4 @@
+{{- $which := .Get 0 -}}
+<figure class="diagram" data-figure="{{ $which }}">
+  {{ partial (printf "figures/%s.html" $which) . }}
+</figure>
