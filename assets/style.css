@@ -193,7 +193,7 @@ section+section { margin-top:44px }
 .prose hr { border:none; width:4em; border-top:1px solid var(--line); margin:2.7em auto }
 .prose pre { padding:1em; font: .88em/1.75 Consolas,monospace; border-radius:4px }
 .original { margin:1.6em auto; text-align:center; font-size:14px }
-.original img { margin:auto }
+.original img { margin:auto; max-height:80vh; object-fit:contain }
 .equation { max-width:100%; overflow-x:auto; overflow-y:hidden; padding:1em 0; text-align:center; font-size:1.08em }
 .equation math { min-width:max-content; margin:0 auto }
 .prose math { letter-spacing:normal; font-family:"STIX Two Math","Cambria Math",math }
@@ -238,9 +238,6 @@ section+section { margin-top:44px }
 .ml-series summary { cursor:pointer; width:fit-content; color:var(--red) }
 .ml-series nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:.4em 1em; padding:1em 0; border-bottom:1px solid var(--line) }
 .ml-series [aria-current] { color:var(--ink); font-weight:600 }
-.load-pictures { display:block; margin:1.4em auto .5em; cursor:pointer; border-radius:4px; background:transparent; border:1px solid var(--line); color:var(--text); padding:.65em 1em; font-size:14px }
-.original img { max-height:80vh; object-fit:contain }
-.original img:not([src]) { display:none }
 .diagram .region { stroke:var(--teal); stroke-width:1.6; fill:var(--teal); fill-opacity:.12 }
 .diagram .guide { stroke:var(--muted); opacity:.3; stroke-dasharray:3 4; fill:none }
 .diagram text.label { font:15px var(--sans) }

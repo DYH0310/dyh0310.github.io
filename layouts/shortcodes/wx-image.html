@@ -8,8 +8,10 @@
 {{- end -}}
 <figure class="original">
   {{ if $local }}
-    <img loading="lazy" src="{{ $local | relURL }}" alt="{{ .Page.Title }} · 原图 {{ $n }}">
+    <img src="{{ $local | relURL }}" alt="{{ .Page.Title }} · 原图 {{ $n }}">
   {{ else }}
-    <a href="{{ $url }}" rel="noreferrer" data-original="{{ $n }}" aria-label="打开原文插图 {{ $n }}">微信原图 {{ $n }} ↗</a>
+    <a href="{{ $url }}" rel="noreferrer" aria-label="打开原文插图 {{ $n }}">
+      <img src="{{ $url }}" referrerpolicy="no-referrer" decoding="async" alt="微信原图 {{ $n }} ↗">
+    </a>
   {{ end }}
 </figure>

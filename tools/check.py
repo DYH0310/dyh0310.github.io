@@ -24,6 +24,9 @@ class Page(HTMLParser):
             return
         url = urlsplit(urljoin(self.url, dest))
         if url.netloc != urlsplit(SITE).netloc:
+            if (tag == "img" and url.scheme == "https" and url.netloc == "mmbiz.qpic.cn"
+                    and attrs.get("referrerpolicy") == "no-referrer"):
+                return
             if tag in ("img", "script") or attrs.get("rel") == "stylesheet":
                 errors.append(f"Remote asset in {self.file}: {dest}")
             return

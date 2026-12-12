@@ -22,7 +22,7 @@ python tools/preview.py
 ```
 
 - `public/` 用于 HTTP 托管。检查脚本验证站内链接、资源、RSS 和站点地图。
-- `preview/` 是可离线打开的副本。双击 `preview/index.html`，或将整个目录压缩后发送，解压后打开。GitHub 联系链接需要网络。
+- `preview/` 是可离线打开的副本。双击 `preview/index.html`，或将整个目录压缩后发送，解压后打开。未下载的微信配图和 GitHub 联系链接需要网络。
 - 两个目录专用于构建输出，重新构建时会清理旧产物。各自的源文件保存在下表所列位置。
 
 ## 内容与版式
@@ -43,7 +43,7 @@ python tools/preview.py
 
 批量导入可使用 Python 3.9+ 和 Beautiful Soup（`python -m pip install beautifulsoup4`）。运行 `python tools/import_wechat.py 文章目录` 读取浏览器保存的 HTML，也可以把目录替换为多个用空格分开的公开文章链接。导入器只收录带有本公众号名称、原文链接和发布日期的页面，自动跳过重复链接。新稿带有 `draft: true`，可用 `hugo server -D` 预览，确认后删除草稿字段。
 
-公众号文章的 `source` 指向首发链接，`byline` 保留该期署名。原图用 `{{< wx-image "图片网址" "1" >}}` 标记，在项目根目录运行 `python tools/wechat_images.py` 可将缺少的配图下载到 `static/wechat/文章文件名/`。重新构建时优先显示本地图片，未下载的图片显示原图链接。读者也可点击文中的加载按钮，直接从微信获取本篇的插图。
+公众号文章的 `source` 指向首发链接，`byline` 保留该期署名。原图用 `{{< wx-image "图片网址" "1" >}}` 标记，在项目根目录运行 `python tools/wechat_images.py` 可将缺少的配图下载到 `static/wechat/文章文件名/`。重新构建时优先使用本地图片。打开文章时，浏览器自动从微信加载尚未下载的配图，加载失败时显示原图链接。
 
 行内公式使用 `$...$`，独立公式用单独成行的 `$$` 包围。Hugo 在构建时生成 MathML。公式转换失败时保留 TeX 源码。
 
