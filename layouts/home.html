@@ -1,0 +1,20 @@
+{{ define "main" }}
+  <section class="intro">
+    {{ $painting := (resources.Get "images/art.png").Process "webp q92" }}
+    <img class="painting" alt="" src="{{ $painting.RelPermalink }}" width="{{ $painting.Width }}" height="{{ $painting.Height }}" fetchpriority="high">
+    <div class="bio">
+      <h1>{{ site.Params.authorName }} <em lang="en">{{ site.Params.romanName }}</em></h1>
+      {{ .Content }}
+      {{ partial "contact" . }}
+    </div>
+  </section>
+  <section aria-labelledby="latest">
+    <div class="section-title">
+      <h2 id="latest">近期文章</h2>
+      <a class="more" href="{{ (site.GetPage "/posts").RelPermalink }}">全部文章 {{ partial "icon" "next" }}</a>
+    </div>
+    {{ range first 3 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+      {{ partial "entry" . }}
+    {{ end }}
+  </section>
+{{ end }}

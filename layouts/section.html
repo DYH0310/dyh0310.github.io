@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <div class="page-title"><h1>全部文章 <em lang="en">Writing</em></h1></div>
+  {{ range .RegularPages.GroupByDate "2006" }}
+    <section>
+      <div class="section-title"><h2>{{ .Key }}</h2><span>{{ len .Pages }} 篇</span></div>
+      {{ range .Pages.ByDate.Reverse }}{{ partial "entry" . }}{{ end }}
+    </section>
+  {{ end }}
+{{ end }}

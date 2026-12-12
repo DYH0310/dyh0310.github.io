@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Params.authorName }} · {{ else }}{{ .Title }} · {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="icon" href="{{ "mark.svg" | relURL }}" type="image/svg+xml">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "index.xml" | absURL }}">
+  {{ $style := resources.Get "style.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  <script>
+    try {
+      if (localStorage.getItem('twilighty-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+  <header class="mast wrap">
+    <a class="brand" href="{{ site.Home.RelPermalink }}"><img alt="" src="{{ "mark.svg" | relURL }}" width="35" height="35">{{ site.Title }}</a>
+    <nav aria-label="主导航">
+      {{ range slice site.Home (site.GetPage "/posts") (site.GetPage "/about") }}
+        <a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ else if and .IsSection (eq $.Section .Section) }}aria-current="location"{{ end }}>{{ .Title }}</a>
+      {{ end }}
+      <button id="theme" type="button" aria-label="夜间模式" hidden>{{ partial "icon" "moon" }}{{ partial "icon" "sun" }}</button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    {{ block "main" . }}{{ end }}
+  </main>
+  <footer class="foot wrap">
+    <span>© {{ now.Year }} {{ site.Params.authorName }} <i>·</i> {{ site.Title }}</span>
+    <a href="{{ "index.xml" | relURL }}">{{ partial "icon" "rss" }} RSS</a>
+  </footer>
+  <script>
+    const themeButton = document.getElementById('theme');
+    const root = document.documentElement;
+    themeButton.hidden = false;
+    themeButton.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+    themeButton.onclick = () => {
+      const dark = root.dataset.theme !== 'dark';
+      root.dataset.theme = dark ? 'dark' : 'light';
+      themeButton.setAttribute('aria-pressed', dark);
+      try { localStorage.setItem('twilighty-theme', root.dataset.theme); } catch {}
+    };
+  </script>
+</body>
+</html>

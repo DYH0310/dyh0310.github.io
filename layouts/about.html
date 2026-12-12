@@ -1,0 +1,25 @@
+{{ define "main" }}
+  <article class="profile">
+    <div class="page-title">
+      <h1>{{ site.Params.authorName }} <em lang="en">{{ site.Params.romanName }}</em></h1>
+      <div class="prose">{{ .Content }}</div>
+      {{ partial "contact" . }}
+    </div>
+    {{ $cv := hugo.Data.cv }}
+    {{ range slice (dict "title" "实习经历" "items" $cv.jobs) (dict "title" "科研经历" "items" $cv.research) }}
+      <section>
+        <div class="section-title"><h2>{{ .title }}</h2></div>
+        {{ range .items }}
+          <div class="job"><span>{{ .period }}</span>
+            <div><h3>{{ .org }}</h3><strong>{{ .role }}</strong><p>{{ .text }}</p></div>
+          </div>
+        {{ end }}
+      </section>
+    {{ end }}
+    {{ with $cv.paper }}<p class="paper" lang="en">{{ .authors }} <cite>{{ .title }}</cite>. <span lang="zh-CN">（{{ .status }}）</span></p>{{ end }}
+    <section>
+      <div class="section-title"><h2>奖学金与竞赛</h2></div>
+      {{ range $cv.honors }}<div class="honor"><span>{{ index . 0 }}</span>{{ index . 1 }}</div>{{ end }}
+    </section>
+  </article>
+{{ end }}

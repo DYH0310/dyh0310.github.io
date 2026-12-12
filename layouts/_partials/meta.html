@@ -1,0 +1,5 @@
+<div class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+  {{ with .Params.topic }}<span>{{ . }}</span>{{ end }}
+  <span>{{ .ReadingTime }} 分钟阅读</span>
+</div>

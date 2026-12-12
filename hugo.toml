@@ -1,0 +1,21 @@
+baseURL = 'https://dyh0310.github.io/'
+title = 'twilighty'
+locale = 'zh-CN'
+defaultContentLanguage = 'zh-cn'
+hasCJKLanguage = true
+timeZone = 'Asia/Shanghai'
+disableKinds = ['taxonomy', 'term']
+enableRobotsTXT = true
+
+[params]
+  authorName = "戴逸航"
+  romanName = "Dai Yihang"
+  github = "https://github.com/DYH0310"
+  description = "戴逸航的个人博客。上海交通大学安泰经济与管理学院，大数据管理与应用。"
+
+[outputs]
+  home = ['HTML','RSS']
+  section = ['HTML']
+
+[markup.goldmark.renderer]
+  unsafe = false

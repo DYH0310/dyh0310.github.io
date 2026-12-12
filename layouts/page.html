@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <article class="reading">
+    <a class="more" href="{{ (site.GetPage "/posts").RelPermalink }}">{{ partial "icon" "back" }} 全部文章</a>
+    <h1>{{ .Title }}</h1>
+    {{ partial "meta" . }}
+    {{ with .Params.cover }}
+      {{ $cover := (resources.Get (printf "images/%s.png" .)).Resize "1440x webp q87" }}
+      <img class="cover" alt="" src="{{ $cover.RelPermalink }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}">
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+    <nav aria-label="相邻文章" class="adjacent">
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ partial "icon" "back" }} {{ .Title }}</a>{{ end }}
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon" "next" }}</a>{{ end }}
+    </nav>
+  </article>
+{{ end }}

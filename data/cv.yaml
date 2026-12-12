@@ -1,0 +1,29 @@
+jobs:
+  - period: 2026.10 — 至今
+    org: 九坤投资
+    role: 量化实现部 · 数据小组实习
+    text: 参与设计基于 LLM Agent 的自动化核算框架，推动因子级和策略级 PnL 从月度集中核验转向 T+1 日频核算与报告生成。
+  - period: 2026.07 — 2026.08
+    org: 摩根士丹利
+    role: Enterprise System Management · 实习
+    text: 参与内部工单系统后端开发，使用 Python、Flask 和 SQLAlchemy 设计数据模型、业务逻辑及 RESTful API。编写核心模块测试，与前端协作完成端到端演示。
+  - period: 2026.01 — 2026.03
+    org: 杭州银行
+    role: 资产负债管理部 · 数据资产实习
+    text: 参与数据资产合规审查、价值评估及采购流程，协助整理数据资产清单、供应商资料和评估数据。
+research:
+  - period: 2026.02 — 2026.08
+    org: APEX 实验室
+    role: 科研实习
+    text: 搭建 Web Agent 电商行为实验平台，设计随机对照实验，研究列表位置、信息呈现、广告标签、候选规模和社会证明对智能体浏览与商品选择行为的影响。完成实验数据采集与统计分析。
+paper:
+  authors: "Jiachen Zhu, Yuhan Wang, Dai Yihang, Congmin Zheng, et al."
+  title: "Agent Behavior Is Not Fixed: Rethinking Behavioral Segmentation for Product Advertising in the Era of LLM Agents"
+  status: 在审
+honors:
+  - ['2026', '国家奖学金']
+  - ['2025', '宏信奖学金']
+  - ['2025', '美国数学建模大赛 F 奖（前 2%，队长）']
+  - ['2025', '中国大学生数学竞赛（非数学 B 组）省级一等奖']
+  - ['2025', '“高教社杯”中国大学生数学建模竞赛省级二等奖（队长）']
+  - ['2025', '蓝桥杯软件赛道省级二等奖']
