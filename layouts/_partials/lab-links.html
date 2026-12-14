@@ -2,7 +2,7 @@
   {{- $content := .Content -}}
   <nav class="lab-links" aria-label="{{ .Title }}的互动实验">
     {{- range .Store.Get "labs" -}}
-      <a href="{{ $.RelPermalink }}#lab-{{ . }}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor"/><path d="M6 4.5 11.5 8 6 11.5Z" fill="currentColor"/></svg>{{ index hugo.Data.labs . }}</a>
+      <a href="{{ $.RelPermalink }}#lab-{{ . }}">{{ partial "lab-action" . }}</a>
     {{- end -}}
   </nav>
 {{- end -}}

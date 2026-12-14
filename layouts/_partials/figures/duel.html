@@ -3,7 +3,7 @@
   <div>
     <p>电脑先选，你再选。点击“你”这一行的字母，在正面（H）和反面（T）之间切换。两组序列要不同。</p>
     <p>双方看同一枚公平硬币的结果。从第三次起，每抛一次就看最近三次。先匹配到谁的序列，谁就赢。</p>
-    <p class="duel-tip">玩一局看结果，下划线标出获胜的三次。</p>
+    <p class="duel-tip">默认对局中，TTH 先于 THH 出现的概率是 2/3。玩一局，下划线会标出获胜的三次。</p>
   </div>
   <div class="duel-match" hidden>
     <div class="choice"><span>电脑</span><div data-opponent aria-live="polite"></div></div>
@@ -14,7 +14,7 @@
       <button type="button" data-next>换电脑序列</button>
     </div>
     <div class="score" aria-hidden="true"><i></i><b></b></div>
-    <output aria-live="polite"></output>
+    <output aria-live="polite">默认选择 TTH，理论胜率为 2/3。</output>
   </div>
 </div>
 <noscript>例如，电脑选 THH，你选 TTH。抛出 H、T、T、H 时，最后三次是 TTH，你赢了。</noscript>

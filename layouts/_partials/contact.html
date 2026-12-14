@@ -1,4 +1,11 @@
 <div class="contact">
-  {{ if .IsHome }}<a class="more" href="{{ (site.GetPage "/posts").RelPermalink }}#ml">机器学习系列 {{ partial "icon" "next" }}</a>{{ end }}
+  {{ if .IsHome }}
+    {{ $posts := site.GetPage "/posts" }}
+    <nav class="topics" aria-label="按主题阅读">
+      {{ range partial "post-groups" $posts }}
+        <a href="{{ $posts.RelPermalink }}#{{ .id }}">{{ .name }} <span>{{ len .pages }}</span></a>
+      {{ end }}
+    </nav>
+  {{ end }}
   <a href="{{ site.Params.github }}">{{ partial "icon" "github" }}GitHub</a>
 </div>

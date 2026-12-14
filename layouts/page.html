@@ -44,8 +44,12 @@
       <script defer src="{{ $figures.RelPermalink }}"></script>
     {{ end }}
     <nav aria-label="相邻文章" class="adjacent">
-      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">{{ partial "icon" "back" }} {{ .Title }}</a>{{ end }}
-      {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} {{ partial "icon" "next" }}</a>{{ end }}
+      {{ with .PrevInSection }}
+        <a href="{{ .RelPermalink }}" rel="prev">{{ partial "icon" "back" }}<span><small>上一篇 · {{ .Params.topic }}</small>{{ .Title }}</span></a>
+      {{ end }}
+      {{ with .NextInSection }}
+        <a href="{{ .RelPermalink }}" rel="next"><span><small>下一篇 · {{ .Params.topic }}</small>{{ .Title }}</span>{{ partial "icon" "next" }}</a>
+      {{ end }}
     </nav>
   </article>
 {{ end }}

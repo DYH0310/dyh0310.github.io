@@ -1,10 +1,5 @@
 {{ define "main" }}
-  {{ $series := sort (where .RegularPages "Params.mlPart" "gt" 0) "Params.mlPart" }}
-  {{ $other := complement $series .RegularPages.ByDate.Reverse }}
-  {{ $groups := slice
-    (dict "id" "ml" "name" "机器学习系列" "pages" $series)
-    (dict "id" "theory" "name" "学习理论与最优化" "pages" (where $other "Params.topic" "in" (slice "机器学习" "最优化")))
-    (dict "id" "algorithms" "name" "概率与算法" "pages" (where $other "Params.topic" "not in" (slice "机器学习" "最优化"))) }}
+  {{ $groups := partial "post-groups" . }}
   <div class="page-title archive-title">
     <h1>全部文章</h1>
     <nav aria-label="按主题跳转">

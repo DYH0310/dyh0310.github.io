@@ -8,10 +8,32 @@
     {{ $book := (resources.Get "images/book.png").Resize "840x webp q91" }}
     <img class="book" alt="" src="{{ $book.RelPermalink }}" width="{{ $book.Width }}" height="{{ $book.Height }}" fetchpriority="high">
   </section>
+  {{ $posts := site.GetPage "/posts" }}
+  <section class="featured" aria-labelledby="experiments">
+    <div class="section-title">
+      <h2 id="experiments">动手试试</h2>
+      <a class="more" href="{{ $posts.RelPermalink }}">全部 {{ len hugo.Data.labs }} 个实验 {{ partial "icon" "next" }}</a>
+    </div>
+    <div class="lab-cards">
+      {{ range $lab := slice "duel" "margin" "shapley" "route" }}
+        {{ range $posts.RegularPages }}
+          {{ $content := .Content }}
+          {{ if in (.Store.Get "labs") $lab }}
+            <a class="lab-card" href="{{ .RelPermalink }}#lab-{{ $lab }}">
+              {{ partial "lab-sketch" (slice $lab) }}
+              <span>{{ partial "lab-action" $lab }}</span>
+              <small>{{ .Title }}</small>
+            </a>
+            {{ break }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
   <section class="recent" aria-labelledby="latest">
     <div class="section-title">
       <h2 id="latest">最近文章</h2>
-      <a class="more" href="{{ (site.GetPage "/posts").RelPermalink }}">全部文章 {{ partial "icon" "next" }}</a>
+      <a class="more" href="{{ $posts.RelPermalink }}">全部文章 {{ partial "icon" "next" }}</a>
     </div>
     {{ range first 3 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
       <a class="recent-link" href="{{ .RelPermalink }}">

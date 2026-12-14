@@ -1,10 +1,10 @@
 <article class="entry">
-  {{ if .Params.cover }}
-    {{ $image := (resources.Get (printf "images/%s.png" .Params.cover)).Resize "540x webp q86" }}
+  {{ $content := .Content }}
+  {{ with partial "lab-sketch" (.Store.Get "labs") }}
+    {{ . }}
+  {{ else with .Params.cover }}
+    {{ $image := (resources.Get (printf "images/%s.png" .)).Resize "540x webp q86" }}
     <img alt="" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}">
-  {{ else if .HasShortcode "diagram" }}
-    {{ $content := .Content }}
-    {{ partial "lab-preview" (index (.Store.Get "labs") 0) }}
   {{ end }}
   <div class="summary">
     {{ partial "meta" . }}
