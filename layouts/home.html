@@ -1,30 +1,25 @@
 {{ define "main" }}
-  <section class="intro">
-    {{ $painting := (resources.Get "images/art.png").Process "webp q92" }}
-    <img class="painting" alt="" src="{{ $painting.RelPermalink }}" width="{{ $painting.Width }}" height="{{ $painting.Height }}" fetchpriority="high">
+  <section class="intro" aria-labelledby="author">
     <div class="bio">
-      <h1 lang="zh-Latn">{{ site.Params.authorName }}</h1>
+      <h1 id="author" lang="zh-Latn">{{ site.Params.authorName }}</h1>
       {{ .Content }}
       {{ partial "contact" . }}
     </div>
+    {{ $book := (resources.Get "images/book.png").Resize "840x webp q91" }}
+    <img class="book" alt="" src="{{ $book.RelPermalink }}" width="{{ $book.Width }}" height="{{ $book.Height }}" fetchpriority="high">
   </section>
-  {{ with site.GetPage "/posts/coin-patterns" }}
-    <section class="play" aria-label="硬币游戏">
-      <figure class="diagram" data-figure="duel">
-        {{ partial "figures/duel.html" . }}
-      </figure>
-      <a class="more" href="{{ .RelPermalink }}">读一读背后的概率 {{ partial "icon" "next" }}</a>
-      {{ $duel := resources.Get "duel.js" | fingerprint }}
-      <script defer src="{{ $duel.RelPermalink }}"></script>
-    </section>
-  {{ end }}
-  <section aria-labelledby="latest">
+  <section class="recent" aria-labelledby="latest">
     <div class="section-title">
-      <h2 id="latest">近期文章</h2>
+      <h2 id="latest">最近文章</h2>
       <a class="more" href="{{ (site.GetPage "/posts").RelPermalink }}">全部文章 {{ partial "icon" "next" }}</a>
     </div>
     {{ range first 3 (where site.RegularPages "Section" "posts").ByDate.Reverse }}
-      {{ partial "entry" . }}
+      <a class="recent-link" href="{{ .RelPermalink }}">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        <h3>{{ .Title }}</h3>
+        <span>{{ .Params.topic }}</span>
+        {{ partial "icon" "diagonal" }}
+      </a>
     {{ end }}
   </section>
 {{ end }}

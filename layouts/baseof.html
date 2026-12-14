@@ -19,7 +19,7 @@
 <body>
   <a class="skip" href="#main">跳至正文</a>
   <header class="mast wrap">
-    <a class="brand" href="{{ site.Home.RelPermalink }}"><img alt="" src="{{ "mark.svg" | relURL }}" width="35" height="35">{{ site.Title }}</a>
+    <a class="brand" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
     <nav aria-label="主导航">
       {{ range slice site.Home (site.GetPage "/posts") (site.GetPage "/about") }}
         <a href="{{ .RelPermalink }}" {{ if eq $.RelPermalink .RelPermalink }}aria-current="page"{{ else if and .IsSection (eq $.Section .Section) }}aria-current="location"{{ end }}>{{ .Title }}</a>

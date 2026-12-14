@@ -1,5 +1,5 @@
 <figcaption>谁先等到自己的序列？</figcaption>
-<p>从空串开始，选一次 H 或 T，沿箭头走一步。每一步只保留能接上目标的最长后缀。</p>
+<p>这里固定比较 THH 和 TTH。从空串开始，选一次 H 或 T，沿箭头走一步。每一步只保留能接上目标的最长后缀。</p>
 <svg viewBox="0 0 400 218" role="img" aria-label="从空串经 T 分到 TH 和 TT，两条路径分别通往 THH 和 TTH。TH 遇到 T 回到 T，TT 遇到 T 留在原地。">
   <defs><marker id="edge-end" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 6 3 0 6" fill="currentColor"/></marker></defs>
   <g class="edges" marker-end="url(#edge-end)" fill="none" stroke="currentColor" stroke-width="1.4">
@@ -23,4 +23,4 @@
   <g class="state finish" data-state="TTH" transform="translate(360 175)"><circle r="29"/><text y="6">TTH</text></g>
 </svg>
 <div class="actions" hidden><button data-toss="H">H 正面</button><button data-toss="T">T 反面</button><button data-toss="?">随机抛一次</button><button data-reset>重来</button></div>
-<output aria-live="polite">公平硬币下，章鱼猫（TTH）的胜率为 2/3。试试连续两次反面。</output>
+<output aria-live="polite">公平硬币下，TTH的胜率为 2/3。试试连续两次反面。</output>

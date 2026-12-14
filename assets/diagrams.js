@@ -12,8 +12,8 @@
       states.forEach(node => node.classList.toggle('active', node.dataset.state === state));
       const done = state.length === 3;
       buttons.forEach(button => button.disabled = done);
-      const result = done ? (state === 'TTH' ? '章鱼猫' : '玉子') + '获胜！'
-        : '当前状态 ' + (state || '∅') + '，章鱼猫的胜率为 ' + chance[state] + '。';
+      const result = done ? state + ' 先出现，获胜！'
+        : '当前状态 ' + (state || '∅') + '，TTH 的胜率为 ' + chance[state] + '。';
       output.textContent = history ? '第 ' + history.length + ' 次 · ' +
         (history.length > 14 ? '…' : '') + history.slice(-14) + '　' + result : hint;
     }

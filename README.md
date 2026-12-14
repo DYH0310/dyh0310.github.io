@@ -56,10 +56,10 @@ python tools/preview.py
 | 学习理论、模型解释与凸集 | `vc`、`pac`、`shapley`、`convex` |
 | 硬币对局、状态图、调度与导航 | `duel`、`coin`、`cpu`、`route` |
 
-图解模板在 `layouts/_partials/figures/`，跳转文案在 `data/labs.yaml`，目录缩略图在 `layouts/_partials/lab-preview.html`。首页和硬币文章共用 `assets/duel.js`，其余实验使用 `assets/diagrams.js`。所有计算都在浏览器内完成。
+图解模板在 `layouts/_partials/figures/`，跳转文案在 `data/labs.yaml`，目录缩略图在 `layouts/_partials/lab-preview.html`。仅硬币文章加载 `assets/duel.js`，其余实验使用 `assets/diagrams.js`。所有计算都在浏览器内完成。
 
 ## 设计参考与发布
 
-比较了 [Eleventy Base Blog](https://github.com/11ty/eleventy-base-blog)、[Hugo XMin](https://github.com/yihui/hugo-xmin) 和 [Hugo Prose](https://prose.yihui.org/about/)。选用 [Hugo](https://github.com/gohugoio/hugo)，参考 XMin 的轻量结构和 Prose 的阅读版心，自行编写模板与样式。首页采用暖白纸色、朱红站标、宋体标题和水墨横幅，文章正文限宽 704px。
+比较了 [Eleventy Base Blog](https://github.com/11ty/eleventy-base-blog)、[Hugo XMin](https://github.com/yihui/hugo-xmin) 和 [Hugo Prose](https://prose.yihui.org/about/)。选用 [Hugo](https://github.com/gohugoio/hugo)，参考 XMin 的轻量结构和 Prose 的阅读版心，自行编写模板与样式。首页采用暖白纸色、衬线标题、书页曲面插画和按日期排列的文字列表，文章正文限宽 704px。
 
 [GitHub Pages 工作流](.github/workflows/hugo.yml) 在推送至 main 或手动触发时运行，固定 Hugo 版本并校验安装包。GitHub Pages 的构建来源需设为 GitHub Actions。工作流只上传 public 目录。部署步骤参见 [Hugo 官方指南](https://gohugo.io/host-and-deploy/deploy-to-github-pages/)。
